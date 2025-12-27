@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>London 2012 Highlights</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/Eproject/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .uppernav { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background-color: rgb(234, 234, 234); transition: transform 0.3s ease; padding: 0.35rem 0; height: 50px; }
+    .uppernav.hide { transform: translateY(-100%); }
+    .nav-link { margin-right: 1rem; }
+    .mainnav { position: sticky; top: 50px; transition: top 0.3s ease; z-index: 999; background-color: white; border-bottom: 1px solid #ddd; height: 80px; }
+    body { font-family: Arial, Helvetica, sans-serif; background-color: black; padding-top: 50px; }
+
+    .olympic-container { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.1); margin-bottom: 3rem; }
+    .olympic-image img { width: 100%; height: 100%; object-fit: cover; }
+    .olympic-content { padding: 2.5rem; }
+    .olympic-content h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; margin-bottom: 1rem; }
+    .olympic-content p { font-size: 16px; line-height: 1.7; color: #333; }
+    .highlight { font-weight: bold; color: #0275d8; }
+
+    @media (max-width: 992px) { .row.reverse-on-mobile { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="uppernav">
+  <div class="container d-flex align-items-center justify-content-between">
+    <ul class="nav" style="margin: -20px;">
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/IOC.html">IOC</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/Milano Cortina 2026.html">Milano Cortina 2026</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/LA 2028.html">LA 2028</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/Brisbane 2032.html">Brisbane 2032</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/Museum.html">Museum</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/Shop.html">Shop</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/Airbnb.html">Airbnb</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/Eproject/uppernav/Olympic Refuge Foundation.html">Olympic Refuge Foundation</a></li>
+    </ul>
+    <a class="btn text-dark" href="Sign in.html" style="font-weight: 600;">
+      <i class="fa-regular fa-user"></i>Sign In
+    </a>
+  </div>
+</nav>
+
+<nav class="navbar mainnav">
+  <div class="container d-flex align-items-center">
+    <a href="/Olympic Games.html"><img src="/download.png" alt="" style="height: 65px; width: 120px; margin-left: -120px;"></a>
+    <ul class="nav mx-auto">
+      <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="index.html.html">Olympic Games</a></li>
+      <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Athletes.html">Athletes</a></li>
+      <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Sport.html">Sport</a></li>
+      <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="News(1).html">News</a></li>
+      <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Olympic Channel.html">Olympic Channel</a></li>
+      <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Lets move.html">Lets move</a></li>
+    </ul>
+    <a class="btn btn-black" style="margin-left: 100px; margin-right: -70px;">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </a>
+    <a class="btn btn-primary" style="margin-left: 100px; margin-right: -110px;">
+      <i class="fa-solid fa-list"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- London 2012 Highlights Section -->
+<div class="container my-5">
+  <div class="row olympic-container reverse-on-mobile">
+
+    <!-- LEFT IMAGE -->
+    <div class="col-lg-6 olympic-image p-0">
+      <img src="/images/ity.jpg" alt="London 2012 Highlights">
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="col-lg-6 olympic-content">
+      <h1>London 2012 Summer Olympics Highlights</h1>
+      <p>The <span class="highlight">London 2012 Olympics</span> delivered unforgettable moments that captured the world's attention.</p>
+      <p>Highlights included Usain Bolt’s continued sprint dominance, Michael Phelps breaking more swimming records, and dramatic finishes in athletics events.</p>
+      <p>The Games were celebrated for their spectacular opening ceremony, showcasing British culture, music, and history, and the <span class="highlight">spirit of international unity and competition</span>.</p>
+      <p>Multiple nations achieved first-time Olympic medals, and London 2012 set a benchmark for memorable Olympic moments and inspiring athletic achievement.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let lastScroll = 0;
+const upperNav = document.querySelector('.uppernav');
+const mainNav = document.querySelector('.mainnav');
+window.addEventListener('scroll', () => {
+    const current = window.pageYOffset;
+    if (current === 0) { upperNav.classList.remove('hide'); mainNav.style.top = "50px"; }
+    else if (current > lastScroll) { upperNav.classList.add('hide'); mainNav.style.top = "0px"; }
+    lastScroll = current;
+});
+</script>
+
+<footer style="background-color: #212529; color: #f8f9fa; padding-top: 50px; padding-bottom: 30px; margin-top: 50px;">
+
+  <div style="width: 1200px; margin: auto;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+
+      <!-- Logo -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+       <i><a href=""><img src="/images/olympci.svg" alt="Olympic Rings" style="height: 100px; margin-left: 14px; background-color:#212529;"></a></i>
+
+
+        <p style="font-size: 14px; color: #bbb; margin-top: 5px;"></p>
+
+      </div>
+
+      <!-- Section 1 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+  <h5 style="color: #fff; margin-bottom: 15px;">Olympics</h5>
+  <ul style="list-style: none; padding: 0; margin: 0;">
+    <li><a href="/Olympic Games.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Olympic Games</a></li>
+           
+    <li><a href="/Athletes.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Athletes</a></li>
+           
+    <li><a href="/Sport.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Sports</a></li>
+           
+    <li><a href="/News.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">News</a></li>
+           
+    <li><a href="/Olympic Channel.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Channel</a></li>
+  </ul>
+</div>
+
+
+      <!-- Section 2 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Resources</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/uppernav/Museum.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Museum</a></li>
+          <li><a href="/uppernav/Shop.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Shop</a></li>
+          <li><a href="/uppernav/Airbnb.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Airbnb</a></li>
+          <li><a href="/uppernav/Olympic Refuge Foundation.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Olympic Refuge Foundation</a></li>
+          
+        </ul>
+      </div>
+
+      <!-- Section 3 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Connect</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/Footer/Connect/Contact.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Contact</a></li>
+        
+          <li><a href="/Footer/Connect/Privacy Policy.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Privacy Policy</a></li>
+          <li><a href="/Footer/Connect/Terms of Use.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Terms of Use</a></li>
+          <li><a href="/Footer/Connect/Help.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Help</a></li>
+        </ul>
+      </div>
+
+
+    </div>
+    <hr style=" border-top: 1px solid #ccc;">
+    <div style="margin-left: 250px; margin-top: 25px;">
+    <a href="/uppernav/IOC.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">International Olympic Committee</a>
+   
+    
+    <a href="/Footer/About Us.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">About Us</a>
+    <a href="/Footer/Contact Centre.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Contact Centre</a>
+    <a href="/Footer/Sitemap.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Sitemap</a>
+    <a href="/Footer/Careers.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Careers</a><br><br>
+   <button
+  style="
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #000000;
+    background-color: #bbb;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-left: 100px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+  "
+  onmouseover="
+    this.style.boxShadow='0 0 12px #4285F4';
+    this.style.transform='scale(1.08)';
+  "
+  onmouseout="
+    this.style.boxShadow='none';
+    this.style.transform='scale(1)';
+  "
+>
+  <i class="fa-brands fa-google" style="color: #4285F4; font-size: 18px;"></i>
+  Sign in with Google
+</button>
+
+
+    </div>
+    <button
+  style="
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #ffffff;
+    background-color: #000000;
+    color: #ffffff;
+    margin-left: 560px;
+    margin-top: -44px;
+    transition: all 0.3s ease;
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+  "
+  onmouseover="
+    this.style.boxShadow='0 0 12px #ffffff';
+    this.style.transform='scale(1.08)';
+  "
+  onmouseout="
+    this.style.boxShadow='none';
+    this.style.transform='scale(1)';
+  "
+>
+  <i class="fa-brands fa-apple" style="color: #ffffff; font-size: 18px;"></i>
+  Sign in with Apple
+</button>
+
+
+  </div>
+</footer>
+
+</body>
+</html>

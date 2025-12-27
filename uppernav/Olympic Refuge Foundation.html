@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olympic Refuge Foundation</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+
+<style>
+*{margin:0; padding:0; box-sizing:border-box; font-family:"Helvetica Neue", Arial, sans-serif;}
+body{padding-top:45px; background:#f9f9f9}
+
+/* ===== UPPER NAV ===== */
+.uppernav{
+  position:fixed; top:0; left:0;
+  width:100%; background:#000; z-index:1000;
+  padding:.35rem 0; transition:.4s ease;
+}
+.uppernav.hide{opacity:0; pointer-events:none;}
+.uppernav a{color:#fff !important; font-size:13px;}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0; /* behind content */
+  filter: brightness(0.5); /* optional dark overlay */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1; /* above video */
+}
+
+.hero h1 { 
+  font-size: 3.5rem; 
+  font-weight: 700; 
+  margin-bottom: 15px; 
+}
+
+.hero p { 
+  max-width: 750px; 
+  font-size: 1.2rem; 
+  line-height: 1.5; 
+}
+
+
+/* ===== SECTIONS ===== */
+.section{
+  padding:80px 7%;
+}
+.section h2{
+  font-size:2.5rem;
+  margin-bottom:30px;
+  text-align:center;
+}
+.section p{
+  font-size:1.05rem;
+  color:#555;
+  margin-bottom:25px;
+  line-height:1.6;
+}
+
+/* ===== CARD GRID ===== */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:35px;
+  margin-top:40px;
+}
+.card{
+  border:1px solid #eee;
+  border-radius:6px;
+  overflow:hidden;
+  background:#fff;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.card-body{
+  padding:15px;
+}
+.card h3{
+  font-size:1.2rem;
+  margin-bottom:10px;
+}
+.card p{
+  font-size:.95rem;
+  color:#555;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary{
+  background:#000;
+  border:none;
+  padding:12px 25px;
+  color:#fff;
+  margin:10px 5px;
+  transition:.3s;
+}
+.btn-primary:hover{
+  background:#333;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonial{
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  justify-content:center;
+  margin-top:40px;
+}
+.testimonial-card{
+  background:#fff;
+  border:1px solid #eee;
+  padding:20px;
+  width:300px;
+  border-radius:6px;
+  text-align:center;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.testimonial-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+.testimonial-card img{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:10px;
+}
+
+/* ===== PARTNERS ===== */
+.partners{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:50px;
+  margin-top:40px;
+  align-items:center;
+}
+.partners img{
+  width:120px;
+  object-fit:contain;
+  filter:grayscale(1);
+  transition:filter .3s;
+}
+.partners img:hover{
+  filter:grayscale(0);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#212529;
+  color:#f8f9fa;
+  padding:50px 0 30px;
+  text-align:center;
+}
+footer a{color:#bbb; text-decoration:none;}
+footer a:hover{color:#fff;}
+</style>
+</head>
+
+<body>
+
+<!-- ===== UPPER NAV ===== -->
+ 
+<nav class="uppernav">
+  <div class="container d-flex justify-content-between align-items-center">
+    <ul class="nav">
+      <li class="nav-item"><img src="/images/olympic refug.png" alt="" style="width: auto; height: 50px; margin-left: -100px;"></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="IOC.html">IOC</a></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="Milano Cortina 2026.html">Milano Cortina 2026</a></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="LA 2028.html">LA 2028</a></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="Brisbane 2032.html">Brisbane 2032</a></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="Museum.html">Museum</a></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="Shop.html">Shop</a></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="Airbnb.html">Airbnb</a></li>
+      <li class="nav-item" style="margin-top: 6px;"><a class="nav-link" href="Olympic Refuge Foundation.html">Olympic Refuge Foundation</a></li>
+    </ul>
+    <a href="/Sign in.html" class="btn"><i class="fa-regular fa-user"></i> Sign In</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="/videos/Olympic_Refuge_Foundation_1080P.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  
+  <div class="hero-content">
+    <h1>Olympic Refuge Foundation</h1>
+    <p>Empowering refugees and displaced youth worldwide through sport, education, and social development programs.</p>
+    <a href="/Sign in.html" class="btn btn-primary">Donate Now</a>
+  </div>
+</section>
+
+
+<!-- ===== MISSION & VISION ===== -->
+<section class="section">
+<h2>Our Mission & Vision</h2>
+<p>Our mission is to support refugees and displaced youth by creating opportunities to participate in sports and access education. We believe sport is a universal language that brings hope, builds resilience, and fosters community.</p>
+<p>Our vision is a world where displaced youth have access to opportunities that empower them to thrive and integrate into their communities through sport and educational programs.</p>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section class="section">
+<h2>Programs & Initiatives</h2>
+<div class="card-grid">
+  <div class="card">
+    <img src="/images/educational support.jpg">
+    <div class="card-body">
+      <h3>Education Support</h3>
+      <p>Providing scholarships and access to schools for refugee children worldwide.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="/images/access.jpg">
+    <div class="card-body">
+      <h3>Sports Access</h3>
+      <p>Organizing sports programs that engage displaced youth and foster inclusion.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4">
+    <div class="card-body">
+      <h3>Mental Health Support</h3>
+      <p>Providing psychological support and social mentoring to refugee youth.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="/images/communinty.jpg">
+    <div class="card-body">
+      <h3>Community Engagement</h3>
+      <p>Connecting refugees with local communities through sports events and workshops.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="/images/leadership.jpg">
+    <div class="card-body">
+      <h3>Leadership Training</h3>
+      <p>Developing future leaders among refugee youth through mentorship programs.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="/images/specials.jpg">
+    <div class="card-body">
+      <h3>Specials in Sport</h3>
+      <p>Empowering Specials displaced by judging to participate in sports safely.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="/images/sports meal.jpg">
+    <div class="card-body">
+      <h3>Health & Nutrition</h3>
+      <p>Providing access to health programs and nutritious meals during sports training.</p>
+    </div>
+  </div>
+  <div class="card">
+    <img src="/images/emergency.jpg">
+    <div class="card-body">
+      <h3>Emergency Response</h3>
+      <p>Supporting displaced communities during crises with immediate relief and assistance.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SUCCESS STORIES ===== -->
+<section class="section">
+<h2>Success Stories</h2>
+<div class="testimonial">
+  <div class="testimonial-card">
+    <img src="/images/syraia.jpg" alt="">
+    <h4>Amira, Syria</h4>
+    <p>"Thanks to ORF, I could continue school and play football with my friends. It changed my life."</p>
+  </div>
+  <div class="testimonial-card">
+    <img src="/images/suda.jpg" alt="">
+    <h4>David, South Sudan</h4>
+    <p>"Joining sports programs helped me feel part of a community again. I feel hope for the future."</p>
+  </div>
+  <div class="testimonial-card">
+    <img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4" alt="">
+    <h4>Sara, Afghanistan</h4>
+    <p>"The mentorship and training sessions gave me confidence and skills I never had before."</p>
+  </div>
+</div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section class="section">
+<h2>Global Partners</h2>
+<div class="partners">
+  <img src="/images/nike.png" alt="Nike">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas">
+  <img src="/images/omega.png" alt="Omega">
+  <img src="/images/asics.png" alt="Asics">
+</div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background-color:#212529;color:#f8f9fa;padding:50px 0 30px;margin-top:50px;  background: linear-gradient(180deg, #212529, #111);
+  color:#f8f9fa;
+  padding:50px 0 30px;
+  margin-top:000px;">
+
+  <div style="max-width:1200px;margin:auto;padding:0 20px;">
+
+    <!-- TOP -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;">
+
+      <!-- Logo -->
+      <div style="flex:1;min-width:220px;text-align:left;">
+        <a href="">
+          <img src="/images/olympci.svg" alt="Olympic Rings" style="height:100px;">
+        </a>
+      </div>
+
+      <!-- Olympics -->
+      <div style="flex:1;min-width:220px;">
+        <h5 style="color:#fff;margin-bottom:15px;">Olympics</h5>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/Olympic Games.html" style="color:#bbb;text-decoration:none;">Olympic Games</a></li>
+          <li><a href="/Athletes.html" style="color:#bbb;text-decoration:none;">Athletes</a></li>
+          <li><a href="/Sport.html" style="color:#bbb;text-decoration:none;">Sports</a></li>
+          <li><a href="/News.html" style="color:#bbb;text-decoration:none;">News</a></li>
+          <li><a href="/Olympic Channel.html" style="color:#bbb;text-decoration:none;">Channel</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div style="flex:1;min-width:220px;">
+        <h5 style="color:#fff;margin-bottom:15px;">Resources</h5>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/uppernav/Museum.html" style="color:#bbb;text-decoration:none;">Museum</a></li>
+          <li><a href="/uppernav/Shop.html" style="color:#bbb;text-decoration:none;">Shop</a></li>
+          <li><a href="/uppernav/Airbnb.html" style="color:#bbb;text-decoration:none;">Airbnb</a></li>
+          <li><a href="/uppernav/Olympic Refuge Foundation.html" style="color:#bbb;text-decoration:none;">Olympic Refuge Foundation</a></li>
+        </ul>
+      </div>
+
+      
+
+    </div>
+
+    <hr style="margin:30px 0;border-top:1px solid #ccc;">
+
+    <!-- BOTTOM -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+
+      
+
+      <!-- Buttons -->
+      <div style="display:flex;flex-wrap:wrap;gap:15px;justify-content:center;">
+        <button style="padding:10px 16px;border-radius:10px;background:#bbb;border:none;cursor:pointer;">
+          <i class="fa-brands fa-google"></i> Sign in with Google
+        </button>
+
+        <button style="padding:10px 16px;border-radius:10px;background:#000;color:#fff;border:1px solid #fff;cursor:pointer;">
+          <i class="fa-brands fa-apple"></i> Sign in with Apple
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+<script src="/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let last=0;
+const nav=document.querySelector('.uppernav');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  if(y>last) nav.classList.add('hide');
+  else nav.classList.remove('hide');
+  last=y;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <script src="/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+    
+</head>
+    
+    <style>
+/* Move main header up when uppernav hides */
+.main-header {
+    transition: top 0.3s ease;
+}
+
+.uppernav.hide + .main-header {
+    top: 0; /* move header to very top when uppernav hidden */
+}
+
+/* ===== Body Offset ===== */
+body {
+    margin: 0;
+    padding-top: 60px; /* reduced space for thinner upper nav */
+    font-family: Arial, sans-serif;
+}
+
+/* ===== Upper Nav ===== */
+.uppernav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px; /* thinner than before */
+    background: #000000;
+    z-index: 3000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+.uppernav.hide {
+    transform: translateY(-100%);
+    box-shadow: none;
+}
+.uppernav-container {
+    max-width: 1400px;
+    height: 100%;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.upper-logo {
+    height: 40px; /* slightly smaller logo to match thinner nav */
+    flex-shrink: 0;
+}
+/* Upper nav links */
+.upper-links {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+.upper-links li a {
+    text-decoration: none; /* removes underline */
+    color: #ffffff; /* default link color */
+    font-weight: 500; /* already thinner */
+    white-space: nowrap;
+    font-size: 0.95rem;
+    transition: color 0.3s ease; /* smooth color change */
+}
+.upper-links li a:hover {
+    color: #FFD700; /* gold color on hover */
+    text-decoration: none; /* ensure underline stays removed */
+}
+.upper-links li a.active {
+    color: #00FFAA; /* bright green for active page */
+    text-decoration: none;
+}
+/* Sign in button */
+.signin-btn {
+    text-decoration: none;
+    font-weight: 500; /* reduced font weight */
+    border: 1px solid #ffffff;
+    padding: 5px 12px;
+    border-radius: 6px;
+    color: #ffffff;
+}
+
+/* ===== Main Header ===== */
+.main-header {
+    position: sticky;
+    top: 60px; /* adjusted for thinner uppernav */
+    background: linear-gradient(135deg, #0081c8, #00a99d);
+    color: white;
+    z-index: 1000;
+    padding: 20px 0;
+}
+.header-content {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* ===== Responsive (small screens) ===== */
+@media (max-width: 992px) {
+    .upper-links {
+        overflow-x: auto;
+    }
+}
+
+/* ===== Global Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+:root {
+    --olympic-blue: #0085C7;
+    --olympic-yellow: #F4C300;
+    --olympic-black: #000000;
+    --olympic-green: #009F3D;
+    --olympic-red: #DF0024;
+    --brisbane-purple: #6A0DAD;
+    --brisbane-teal: #00A3A3;
+}
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    overflow-x: hidden;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(135deg, var(--olympic-blue), var(--brisbane-teal));
+    color: white;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+header .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+.logo-img {
+    height: 70px;
+    animation: rotate 20s linear infinite;
+}
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.logo-text span {
+    color: var(--olympic-yellow);
+}
+header nav {
+    flex-shrink: 0;
+}
+header nav ul {
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+}
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+.hero-content h1 span {
+    color: var(--olympic-yellow);
+    display: block;
+}
+.hero-content p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+}
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+.countdown-item {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 120px;
+    backdrop-filter: blur(5px);
+}
+.countdown-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--olympic-yellow);
+}
+.countdown-label {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Olympic Rings */
+.olympic-rings {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 40px 0;
+}
+.ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 6px solid;
+}
+.ring-blue { border-color: var(--olympic-blue); }
+.ring-yellow { border-color: var(--olympic-yellow); }
+.ring-black { border-color: var(--olympic-black); }
+.ring-green { border-color: var(--olympic-green); }
+.ring-red { border-color: var(--olympic-red); }
+
+/* Sections */
+section {
+    padding: 80px 0;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+.section-title h2 {
+    font-size: 2.8rem;
+    color: var(--olympic-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.section-title h2:after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(to right, var(--olympic-blue), var(--olympic-yellow));
+    margin: 15px auto;
+    border-radius: 5px;
+}
+
+/* Sports Grid */
+.sports-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+.sport-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+.sport-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.sport-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+.sport-card-content {
+    padding: 25px;
+}
+.sport-card h3 {
+    color: var(--olympic-blue);
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+/* Venues */
+.venues {
+    background: linear-gradient(to bottom, #f0f8ff, #e6f7ff);
+}
+.venue-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+}
+@media (min-width: 768px) {
+    .venue-card { flex-direction: row; }
+}
+.venue-img {
+    flex: 1;
+    min-height: 300px;
+    background-size: cover;
+    background-position: center;
+}
+.venue-content {
+    flex: 1;
+    padding: 40px;
+}
+.venue-content h3 {
+    color: var(--brisbane-purple);
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+/* Tickets */
+.ticket-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+.ticket-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border-top: 5px solid var(--olympic-blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.ticket-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+.ticket-card.featured {
+    border-top-color: var(--olympic-yellow);
+    transform: scale(1.05);
+}
+.ticket-card.featured:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+.ticket-card h3 {
+    color: var(--olympic-blue);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+.price {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--brisbane-purple);
+    margin: 20px 0;
+}
+.price span { font-size: 1.2rem; color: #666; }
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, var(--olympic-black), var(--brisbane-purple));
+    color: white;
+    padding: 60px 0 30px;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.footer-column h3 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: var(--olympic-yellow);
+    position: relative;
+}
+.footer-column h3:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 50px;
+    height: 3px;
+    background-color: var(--brisbane-teal);
+}
+.social-icons {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+.social-icons a:hover {
+    background: var(--olympic-yellow);
+    transform: translateY(-5px);
+}
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .sports-grid { grid-template-columns: repeat(2, 1fr); }
+    .ticket-options { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .section-title h2 { font-size: 2.2rem; }
+    .countdown-item { min-width: 100px; padding: 15px; }
+    .countdown-number { font-size: 2.2rem; }
+    .sports-grid { grid-template-columns: 1fr; }
+    .ticket-options { grid-template-columns: 1fr; }
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    background: linear-gradient(to right, var(--olympic-blue), var(--brisbane-teal));
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 133, 199, 0.3);
+}
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 133, 199, 0.4);
+}
+.btn-yellow {
+    background: linear-gradient(to right, var(--olympic-yellow), #FFD700);
+    box-shadow: 0 5px 15px rgba(244, 195, 0, 0.3);
+}
+.btn-yellow:hover { box-shadow: 0 10px 20px rgba(244, 195, 0, 0.4); }
+
+/* Row indicators */
+.row-indicator {
+    text-align: center;
+    margin: 30px 0 10px;
+    font-weight: 600;
+    color: var(--olympic-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+}
+
+/* Backup image styling */
+.img-backup {
+    width: 100%;
+    height: 200px;
+    background-color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-weight: bold;
+}
+</style>
+
+
+</head>
+
+<body>
+    <!-- ===== Upper Nav ===== -->
+<nav class="uppernav">
+  <div class="uppernav-container">
+    <img src="/images/brisbane.png" alt="Logo" class="upper-logo" style="margin-left: -70px;">
+
+   <ul class="upper-links" style="list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; justify-content: flex-start; margin-left: -60px;">
+     <a href="IOC.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem; margin-left: -300px;">IOC</a>
+<a href="Milano Cortina 2026.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem;">Milano Cortina 2026</a>
+<a href="LA 2028.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem;">LA 2028</a>
+<a href="Brisbane 2032.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem;">Brisbane 2032</a>
+<a href="Museum.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem;">Museum</a>
+<a href="Shop.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem;">Shop</a>
+<a href="Airbnb.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem;">Airbnb</a>
+      <a href="Olympic Refuge Foundation.html" style="text-decoration: none; color: #ffffff; font-weight: 400; font-size: 0.95rem;">Olympic Refuge Foundation</a></li>
+    </ul>
+
+    <a href="Sign in.html" class="signin-btn">
+      <i class="fa-regular fa-user"></i> Sign In
+    </a>
+  </div>
+</nav>
+
+<!-- ===== Main Header ===== -->
+<header class="main-header">
+  <div class="header-content">
+   
+    <div class="container header-content">
+            <div class="logo">
+                <div class="logo-img">
+                    <svg width="70" height="70" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="var(--olympic-blue)" />
+                        <circle cx="50" cy="50" r="35" fill="white" />
+                        <circle cx="50" cy="50" r="25" fill="var(--olympic-yellow)" />
+                        <text x="50" y="55" text-anchor="middle" fill="var(--olympic-black)" font-weight="bold" font-size="14">2032</text>
+                    </svg>
+                </div>
+                <div class="logo-text">Brisbane <span>2032</span></div>
+            </div>
+            <nav>
+                <ul>
+                    
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#sports">Sports</a></li>
+                    <li><a href="#venues">Venues</a></li>
+                    <li><a href="#tickets">Tickets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+  </div>
+</header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="olympic-rings">
+                <div class="ring ring-blue"></div>
+                <div class="ring ring-yellow"></div>
+                <div class="ring ring-black"></div>
+                <div class="ring ring-green"></div>
+                <div class="ring ring-red"></div>
+            </div>
+            <h1>Brisbane <span>2032 Olympics</span></h1>
+            <p>Experience the excitement of the Olympic Games in the vibrant city of Brisbane, Australia. Join us for an unforgettable celebration of sports, culture, and human achievement.</p>
+            <a href="#tickets" class="btn btn-yellow">Get Your Tickets Now</a>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="years">08</div>
+                    <div class="countdown-label">Years</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="months">00</div>
+                    <div class="countdown-label">Months</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Section - 9 Cards in 3 Rows -->
+    <section id="sports">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Sports</h2>
+                <p>Discover the exciting sports program for Brisbane 2032</p>
+            </div>
+            
+            <div class="row-indicator">Row 1: Track & Field Sports</div>
+            <div class="sports-grid">
+                <div class="sport-card">
+                    <img src="https://images.unsplash.com/photo-1495563923587-bdc4282494d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Athletics">
+                    <div class="sport-card-content">
+                        <h3>Athletics</h3>
+                        <p>Track and field events at the Brisbane Cricket Ground, featuring world's fastest athletes.</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card">
+                    <img src="/images/marathon.jpg" alt="Marathon">
+                    <div class="sport-card-content">
+                        <h3>Marathon</h3>
+                        <p>42.195 km race through Brisbane's scenic streets and landmarks.</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card">
+                    <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Swimming">
+                    <div class="sport-card-content">
+                        <h3>Swimming</h3>
+                        <p>World-class swimming competitions at the state-of-the-art Brisbane Aquatic Centre.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row-indicator">Row 2: Team Sports</div>
+            <div class="sports-grid">
+                <div class="sport-card">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Basketball">
+                    <div class="sport-card-content">
+                        <h3>Basketball</h3>
+                        <p>High-energy basketball matches at the Brisbane Entertainment Centre.</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card">
+                    <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Football">
+                    <div class="sport-card-content">
+                        <h3>Football</h3>
+                        <p>Exciting football matches at Suncorp Stadium with international teams.</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card">
+                    <img src="/images/rugby 7s.jpg" alt="Rugby">
+                    <div class="sport-card-content">
+                        <h3>Rugby 7s</h3>
+                        <p>Fast-paced rugby sevens tournament at Brisbane Showgrounds.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row-indicator">Row 3: Individual Sports</div>
+            <div class="sports-grid">
+                <div class="sport-card">
+                    <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cycling">
+                    <div class="sport-card-content">
+                        <h3>Cycling</h3>
+                        <p>Road and track cycling events across Brisbane's scenic landscapes.</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card">
+                    <img src="https://images.unsplash.com/photo-1595435934249-5df7ed86e1c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tennis">
+                    <div class="sport-card-content">
+                        <h3>Tennis</h3>
+                        <p>World-class tennis tournament at Queensland Tennis Centre.</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gymnastics">
+                    <div class="sport-card-content">
+                        <h3>Gymnastics</h3>
+                        <p>Artistic and rhythmic gymnastics at Brisbane Convention Centre.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venues Section -->
+    <section class="venues" id="venues">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Venues</h2>
+                <p>State-of-the-art facilities across Brisbane</p>
+            </div>
+            
+            <div class="venue-card">
+                <div class="venue-img" style="background-image: url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="venue-content">
+                    <h3>Brisbane Cricket Ground (The Gabba)</h3>
+                    <p>The main stadium for opening and closing ceremonies, as well as athletics events. Capacity: 50,000+ spectators.</p>
+                    <p>Located in Woolloongabba, this iconic venue will be upgraded to meet Olympic standards.</p>
+                    <a href="#" class="btn" style="margin-top: 20px;">Learn More</a>
+                </div>
+            </div>
+            
+            <div class="venue-card">
+                <div class="venue-content">
+                    <h3>Brisbane Aquatic Centre</h3>
+                    <p>Purpose-built for Olympic swimming, diving, water polo, and artistic swimming events.</p>
+                    <p>Featuring a 50m competition pool, diving pool, and warm-up pools with seating for 15,000 spectators.</p>
+                    <a href="#" class="btn" style="margin-top: 20px;">Learn More</a>
+                </div>
+                <div class="venue-img" style="background-image: url('https://images.unsplash.com/photo-1530549387789-4c1017266635?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tickets Section - 6 Cards in 3 Rows -->
+    <section id="tickets">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ticket Packages</h2>
+                <p>Choose the perfect ticket package for your Olympic experience</p>
+            </div>
+            
+            <div class="row-indicator">Row 1: Basic Packages</div>
+            <div class="ticket-options">
+                <div class="ticket-card">
+                    <h3>Single Event</h3>
+                    <p>Experience one event of your choice</p>
+                    <div class="price">$75<span> / person</span></div>
+                    <ul style="list-style: none; text-align: left; margin: 25px 0; line-height: 2;">
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> One event ticket</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Standard seating</li>
+                        <li><i class="fas fa-times" style="color: var(--olympic-red); margin-right: 10px;"></i> No transportation</li>
+                    </ul>
+                    <a href="#" class="btn">Select Package</a>
+                </div>
+                
+                <div class="ticket-card featured">
+                    <div style="background: var(--olympic-yellow); color: var(--olympic-black); padding: 10px; border-radius: 5px; margin-bottom: 20px; font-weight: bold;">MOST POPULAR</div>
+                    <h3>Day Pass</h3>
+                    <p>Full day of Olympic excitement</p>
+                    <div class="price">$199<span> / person</span></div>
+                    <ul style="list-style: none; text-align: left; margin: 25px 0; line-height: 2;">
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Multiple events in one day</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Premium seating</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Free public transport</li>
+                    </ul>
+                    <a href="#" class="btn btn-yellow">Select Package</a>
+                </div>
+                
+                <div class="ticket-card">
+                    <h3>Weekend Pass</h3>
+                    <p>Two days of Olympic action</p>
+                    <div class="price">$349<span> / person</span></div>
+                    <ul style="list-style: none; text-align: left; margin: 25px 0; line-height: 2;">
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Weekend access</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Reserved seating</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Transport included</li>
+                    </ul>
+                    <a href="#" class="btn">Select Package</a>
+                </div>
+            </div>
+            
+            <div class="row-indicator">Row 2: Premium Packages</div>
+            <div class="ticket-options">
+                <div class="ticket-card">
+                    <h3>Sport Package</h3>
+                    <p>Follow your favorite sport</p>
+                    <div class="price">$599<span> / person</span></div>
+                    <ul style="list-style: none; text-align: left; margin: 25px 0; line-height: 2;">
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> All events in one sport</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Premium seating</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Transport & guidebook</li>
+                    </ul>
+                    <a href="#" class="btn">Select Package</a>
+                </div>
+                
+                <div class="ticket-card">
+                    <h3>Week Pass</h3>
+                    <p>Full week of Olympic events</p>
+                    <div class="price">$799<span> / person</span></div>
+                    <ul style="list-style: none; text-align: left; margin: 25px 0; line-height: 2;">
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> 7-day event access</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> VIP seating areas</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> All transport included</li>
+                    </ul>
+                    <a href="#" class="btn">Select Package</a>
+                </div>
+                
+                <div class="ticket-card featured">
+                    <div style="background: var(--brisbane-purple); color: white; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-weight: bold;">ULTIMATE</div>
+                    <h3>All-Access Pass</h3>
+                    <p>Complete Olympic experience</p>
+                    <div class="price">$1,299<span> / person</span></div>
+                    <ul style="list-style: none; text-align: left; margin: 25px 0; line-height: 2;">
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> All event access</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> VIP hospitality</li>
+                        <li><i class="fas fa-check" style="color: var(--olympic-green); margin-right: 10px;"></i> Guided tours & extras</li>
+                    </ul>
+                    <a href="#" class="btn btn-yellow">Select Package</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Brisbane 2032</h3>
+                    <p>The Brisbane 2032 Olympic and Paralympic Games will be a celebration of sport, culture, and community set against the backdrop of one of Australia's most vibrant cities.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none; line-height: 2.5;">
+                        <li><a href="#home" style="color: white; text-decoration: none;">Home</a></li>
+                        <li><a href="#sports" style="color: white; text-decoration: none;">Sports Program</a></li>
+                        <li><a href="#venues" style="color: white; text-decoration: none;">Venues</a></li>
+                        <li><a href="#tickets" style="color: white; text-decoration: none;">Ticket Information</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul style="list-style: none; line-height: 2.5;">
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Brisbane, Queensland, Australia</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px;"></i> +61 7 3333 3333</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@brisbane2032.org</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Brisbane 2032 Olympic and Paralympic Games. All rights reserved.</p>
+                <p>This is a demonstration website for the Brisbane 2032 Olympics.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown to Brisbane 2032 Olympics (July 23, 2032)
+        function updateCountdown() {
+            const targetDate = new Date('July 23, 2032 00:00:00').getTime();
+            const now = new Date().getTime();
+            const timeRemaining = targetDate - now;
+            
+            const years = Math.floor(timeRemaining / (1000 * 60 * 60 * 24 * 365));
+            const months = Math.floor((timeRemaining % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24 * 30));
+            const days = Math.floor((timeRemaining % (1000 * 60 * 60 * 24 * 30)) / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            document.getElementById('years').textContent = years.toString().padStart(2, '0');
+            document.getElementById('months').textContent = months.toString().padStart(2, '0');
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        }
+        
+        // Initialize countdown
+        updateCountdown();
+        setInterval(updateCountdown, 3600000); // Update every hour
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .btn').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                
+                
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Add animation to sport cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe sport cards
+        document.querySelectorAll('.sport-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Observe ticket cards
+        document.querySelectorAll('.ticket-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Highlight rows on hover
+        const rows = document.querySelectorAll('.sports-grid, .ticket-options');
+        rows.forEach(row => {
+            row.addEventListener('mouseover', function(e) {
+                if(e.target.closest('.sport-card') || e.target.closest('.ticket-card')) {
+                    const cards = this.querySelectorAll('.sport-card, .ticket-card');
+                    cards.forEach(card => {
+                        card.style.transform = 'scale(0.98)';
+                    });
+                    
+                    const hoveredCard = e.target.closest('.sport-card') || e.target.closest('.ticket-card');
+                    if(hoveredCard) {
+                        hoveredCard.style.transform = 'scale(1.02) translateY(-10px)';
+                    }
+                }
+            });
+            
+            row.addEventListener('mouseout', function(e) {
+                const cards = this.querySelectorAll('.sport-card, .ticket-card');
+                cards.forEach(card => {
+                    card.style.transform = '';
+                });
+            });
+        });
+        
+        // Image fallback in case images don't load
+        document.querySelectorAll('img').forEach(img => {
+            img.onerror = function() {
+                this.style.display = 'none';
+                const parent = this.parentElement;
+                const backupDiv = document.createElement('div');
+                backupDiv.className = 'img-backup';
+                backupDiv.textContent = this.alt || 'Image';
+                parent.insertBefore(backupDiv, this.nextSibling);
+            };
+        });
+    </script>
+    <script>
+let lastScrollY = window.scrollY;
+const upperNav = document.querySelector('.uppernav');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+
+  if (y <= 10) {
+    upperNav.classList.remove('hide');
+  } 
+  else if (y > lastScrollY) {
+    upperNav.classList.add('hide'); // scrolling down
+  } 
+  else {
+    upperNav.classList.remove('hide'); // scrolling up
+  }
+
+  lastScrollY = y;
+});
+</script>
+<script>
+    if (y <= 10 || y < lastScrollY) {
+    upperNav.classList.remove('hide');
+    mainHeader.style.top = '70px'; // normal
+} else {
+    upperNav.classList.add('hide');
+    mainHeader.style.top = '0'; // fill gap
+}
+
+</script>
+</body>
+</html> 
+
+
+
+    
+
+    
+</body>
+</html>

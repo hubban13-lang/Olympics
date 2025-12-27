@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ancient Olympic Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <script src="/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff; /* FIX: no black below image */
+      font-family: Arial, Helvetica, sans-serif;
+    }
+.uppernav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgb(234, 234, 234);
+    transition: transform 0.3s ease;
+    padding: 0.35rem 0; /* adjust height like Olympic */
+}
+
+.uppernav.hide {
+    transform: translateY(-100%);
+}
+.nav-link {
+    margin-right: 1rem; /* spacing between links */
+}
+
+.mainnav {
+    position: sticky;
+    top: 50px; 
+    transition: top 0.3s ease;
+    z-index: 999;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+    /* Image container */
+    .ancient-olympic-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .ancient-olympic-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Text overlay (NO BOX) */
+    .ancient-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ffffff;
+      font-size: 3rem;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 2px;
+
+      /* REMOVED background & padding box */
+      background: none;
+      padding: 0;
+    }
+
+    /* Responsive text */
+    @media (max-width: 768px) {
+      .ancient-text {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<nav class="uppernav" >
+  <div class="container d-flex align-items-center justify-content-between">
+
+    <!-- Left links -->
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/IOC.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">IOC</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Milano Cortina 2026.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Milano Cortina 2026</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/LA 2028.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">LA 2028</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Brisbane 2032.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Brisbane 2032</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Museum.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Museum</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Shop.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Shop</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Airbnb.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Airbnb</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Olympic Refuge Foundation.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Olympic Refuge Foundation</a></li>
+    </ul>
+
+    <!-- Right Sign In button -->
+    <a class="btn text-dark" href="Sign in.html" style="font-weight: 600;">
+     <i class="fa-regular fa-user"></i>Sign In
+    </a>
+
+  </div>
+</nav>
+
+
+
+
+<nav class="navbar mainnav">
+    <div class="container d-flex align-items-center">
+        <a href="/Olympic Games.html"><img src="/download.png" alt="" style="height: 65px; width: 120px; margin-left: -120px;"></a>
+
+        <ul class="nav mx-auto">
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="index.html.html">Olympic Games</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Athletes.html">Athletes</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Sport.html">Sport</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="News.html">News</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Olympic Channel.html">Olympic Channel</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Lets move.html">Lets move</a></li>
+        </ul>
+
+        <a class="btn btn-black" style="margin-left: 100px; margin-right: -70px;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+
+        <a class="btn btn-primary" style="margin-left: 100px; margin-right: -110px;">
+            <i class="fa-solid fa-list"></i>
+        </a>
+    </div>
+</nav>
+  <!-- IMAGE WITH CENTER TEXT -->
+  <div class="ancient-olympic-container">
+    <img src="/images/bbj1.jpg" alt="Ancient Olympic Games">
+    <div class="ancient-text">
+      WELCOME TO THE<br>ANCIENT OLYMPIC GAMES
+    </div>
+  </div>
+<footer style="background-color: #212529; color: #f8f9fa; padding-top: 50px; padding-bottom: 30px; margin-top: 900px;">
+
+  <div style="width: 1200px; margin: auto;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+
+      <!-- Logo -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+       <i><a href=""><img src="/images/olympci.svg" alt="Olympic Rings" style="height: 100px; margin-left: 14px; background-color:#212529;"></a></i>
+
+
+        <p style="font-size: 14px; color: #bbb; margin-top: 5px;"></p>
+
+      </div>
+
+      <!-- Section 1 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+  <h5 style="color: #fff; margin-bottom: 15px;">Olympics</h5>
+  <ul style="list-style: none; padding: 0; margin: 0;">
+    <li><a href="/Olympic Games.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Olympic Games</a></li>
+           
+    <li><a href="/Athletes.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Athletes</a></li>
+           
+    <li><a href="/Sport.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Sports</a></li>
+           
+    <li><a href="/News.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">News</a></li>
+           
+    <li><a href="/Olympic Channel.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Channel</a></li>
+  </ul>
+</div>
+
+
+      <!-- Section 2 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Resources</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/uppernav/Museum.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Museum</a></li>
+          <li><a href="/uppernav/Shop.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Shop</a></li>
+          <li><a href="/uppernav/Airbnb.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Airbnb</a></li>
+          <li><a href="/uppernav/Olympic Refuge Foundation.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Olympic Refuge Foundation</a></li>
+          
+        </ul>
+      </div>
+
+      <!-- Section 3 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Connect</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/Footer/Connect/Contact.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Contact</a></li>
+        
+          <li><a href="/Footer/Connect/Privacy Policy.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Privacy Policy</a></li>
+          <li><a href="/Footer/Connect/Terms of Use.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Terms of Use</a></li>
+          <li><a href="/Footer/Connect/Help.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Help</a></li>
+        </ul>
+      </div>
+
+
+    </div>
+    <hr style=" border-top: 1px solid #ccc;">
+    <div style="margin-left: 250px; margin-top: 25px;">
+    <a href="/uppernav/IOC.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">International Olympic Committee</a>
+   
+    
+    <a href="/Footer/About Us.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">About Us</a>
+    <a href="/Footer/Contact Centre.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Contact Centre</a>
+    <a href="/Footer/Sitemap.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Sitemap</a>
+    <a href="/Footer/Careers.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Careers</a><br><br>
+   <button
+  style="
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #000000;
+    background-color: #bbb;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-left: 100px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+  "
+  onmouseover="
+    this.style.boxShadow='0 0 12px #4285F4';
+    this.style.transform='scale(1.08)';
+  "
+  onmouseout="
+    this.style.boxShadow='none';
+    this.style.transform='scale(1)';
+  "
+>
+  <i class="fa-brands fa-google" style="color: #4285F4; font-size: 18px;"></i>
+  Sign in with Google
+</button>
+
+
+    </div>
+    <button
+  style="
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #ffffff;
+    background-color: #000000;
+    color: #ffffff;
+    margin-left: 560px;
+    margin-top: -44px;
+    transition: all 0.3s ease;
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+  "
+  onmouseover="
+    this.style.boxShadow='0 0 12px #ffffff';
+    this.style.transform='scale(1.08)';
+  "
+  onmouseout="
+    this.style.boxShadow='none';
+    this.style.transform='scale(1)';
+  "
+>
+  <i class="fa-brands fa-apple" style="color: #ffffff; font-size: 18px;"></i>
+  Sign in with Apple
+</button>
+
+
+  </div>
+</footer>
+
+</body>
+</html>

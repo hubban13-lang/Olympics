@@ -1,0 +1,29 @@
+loaded_h_0(function(_){var window=this;
+_.t("TxCJfd");
+_.yr=class{constructor(a,b,c){this.name=a;this.oa=b;this.Aa=c}getName(){return this.name}};
+_.v();
+_.t("znhYCe");
+_.fnD=class extends _.oo{static Sa(){return{service:{window:_.po}}}constructor(a){super();this.window=a.service.window}};_.Lf(_.bcb,_.fnD);
+_.v();
+_.t("HUEBbc");
+_.ekp=class extends _.oo{static Sa(){return{service:{window:_.po,Bc:_.yv}}}constructor(a){super();this.window=a.service.window;this.Bc=a.service.Bc}};_.Lf(_.acb,_.ekp);
+_.v();
+_.GOe=class extends _.m{constructor(a){super(a)}};_.GOe.prototype.Aa=_.Vb([0,_.H,-4]);
+_.VWc=function(a,b,c,d){_.zk(a,b).set(c,d);return a};
+_.eXc=[0,_.dXc,_.C,-1,_.Hk];
+var yOe=[0,_.Hk,-1];_.zOe=[0,_.Cl,_.xOe,_.kl,[0,_.Kk,-3,_.kl],[0,[0,_.H],[0,_.H],_.D,_.H],[0,_.kl,-1],_.eXc,_.H,_.gl,_.Uk,_.gl,[0,[0,[1,2],_.ql,[0,yOe],_.ql,[0,_.F,yOe]],[0,_.xOe]],_.gl];
+_.AOe=class extends _.m{constructor(a){super(a)}b4a(){return _.qj(this,4)}};
+_.BOe=[0,_.E,_.hXc,_.rl,_.H,1,_.H,_.zOe];_.COe=class extends _.m{constructor(a){super(a)}};_.DOe=[3,4];_.EOe=class extends _.m{constructor(a){super(a)}Ba(){return _.z(this,1)}Ca(){return _.bh(this,1)}getConfiguration(){return _.p(this,_.COe,3)}setConfiguration(a){return _.Nb(this,_.COe,3,a)}};_.EOe.prototype.Aa=_.Vb([0,_.E,_.F,[0,_.E,-2,[0,_.DOe,_.H,1,_.ql,[0,_.rl,_.BOe],_.ql,[0,_.E,-1]],_.H],[0,_.D,-4],[0,_.E,-1,_.H,_.D,5,_.LVc,_.E,_.H]]);
+_.Wf(_.T2a);
+_.HOe=class extends _.m{constructor(a){super(a)}fqa(){return _.z(this,1)}Aa(a){return _.Rg(this,1,a)}vqc(){return _.$g(this,_.AOe,2,_.ah())}Ba(a){_.li(this,2,_.AOe,a)}Da(){return _.p(this,_.NVc,8)}Ca(a){_.Nb(this,_.NVc,8,a)}};
+_.FOe=class extends _.m{constructor(a){super(a)}};
+_.t("hjoqoe");
+var knD=!!(_.si[92]>>19&1),lnD=!!(_.si[92]>>20&1);var mnD=class extends _.m{constructor(a){super(a)}};var nnD=class extends _.m{constructor(a){super(a)}};var onD=class extends _.m{constructor(a){super(a)}};var pnD=class extends _.m{constructor(a){super(a)}};var qnD=class extends _.m{constructor(a){super(a)}};var rnD=class extends _.m{constructor(a){super(a)}},snD=[1,2,3,4,5];var tnD=_.Tb([0,snD,_.ql,[0,_.Bl],_.ql,[0],_.ql,[0],_.ql,[0],_.ql,[0]]);var unD=class extends _.m{constructor(a){super(a)}};var vnD=class extends _.m{constructor(a){super(a)}};var wnD=class extends _.m{constructor(a){super(a)}Af(){return _.p(this,vnD,1)}mM(){return _.Ji(this,vnD,1)}};var xnD=class extends _.m{constructor(a){super(a)}};var ynD=class extends _.m{constructor(a){super(a)}Af(){return _.p(this,xnD,1)}mM(){return _.Ji(this,xnD,1)}};var znD=[1,2,3];var AnD=_.Sb(class extends _.m{constructor(a){super(a)}},[0,znD,_.ql,[0,_.Bl],_.ql,[0,[0,_.E,_.F,[0,_.E,_.hXc,1,_.H,2,_.zOe],_.H]],_.ql,[0,[0]]]);var BnD=new Set(["chrome-untrusted://lens","chrome://contextual-tasks"]),CnD=async function(a,b){a.Ba.has("AiModeInput")||a.Ba.set("AiModeInput",[]);a.Ba.get("AiModeInput").push(b);return async()=>{if(a.Ba.has("AiModeInput")){const c=a.Ba.get("AiModeInput"),d=c.indexOf(b);d>=0&&c.splice(d,1);c.length===0&&a.Ba.delete("AiModeInput")}}};
+_.Lf(_.ccb,class extends _.oo{static Sa(){return{service:{window:_.po,Cqb:_.ekp,Vtc:_.fnD}}}constructor(a){super();this.Ba=new Map;this.Ka=this.targetOrigin=null;this.Ea=!0;this.window=a.service.window;this.Cqb=a.service.Cqb;this.Vtc=a.service.Vtc;this.window.get().addEventListener("message",b=>{if(BnD.has(b.origin))switch(this.targetOrigin=b.origin,this.Ka=b.source,b=AnD(b.data),_.Wi(b,znD)){case 1:b=_.yh(b,unD,1,znD);_.Bj(b,1,_.ah());b=this.sendMessage;var c=new rnD;var d=new onD;var e=[0];lnD&&
+e.push(15);d=_.eEa(d,1,e);c=_.bj(c,1,snD,d);b.call(this,c);break;case 2:if(!_.yh(b,ynD,2,znD).mM())throw Error("uD");this.handleEvent("AiModeInput",_.yh(b,ynD,2,znD).Af(),_.HOe);break;case 3:if(!_.yh(b,wnD,3,znD).mM())throw Error("vD");this.handleEvent("AiModeOpenThreadsView",_.yh(b,wnD,3,znD).Af(),_.FOe)}},!1)}isAvailable(){var a=this.Cqb;if((new URLSearchParams(_.xv(a.Bc))).get("gsc")!=="2")var b=!1;else try{b=a.window.get().self!==a.window.get().top}catch(c){b=!0}return b||this.Vtc.window.get().navigator.userAgent.includes("Cobrowsing")}Ma(){return this.Ea}enterBasicMode(){var a=
+this.sendMessage;var b=new rnD;var c=new mnD;b=_.bj(b,4,snD,c);a.call(this,b);return Promise.resolve(void 0)}exitBasicMode(){var a=this.sendMessage;var b=new rnD;var c=new nnD;b=_.bj(b,5,snD,c);a.call(this,b);return Promise.resolve(void 0)}Ta(a){return CnD(this,a)}Ua(){return!1}Da(){return!1}Va(){return!1}Na(){return!1}hb(){return!1}Ca(){var a=this.sendMessage;var b=new rnD;var c=new pnD;b=_.bj(b,2,snD,c);a.call(this,b)&&(this.Ea=!1);Promise.resolve(void 0)}Aa(){var a=this.sendMessage;var b=new rnD;
+var c=new qnD;b=_.bj(b,3,snD,c);a.call(this,b)&&(this.Ea=!0);return Promise.resolve(void 0)}oa(){return Promise.resolve(void 0)}Ha(){return Promise.resolve(void 0)}Pa(){return Promise.resolve(void 0)}handleEvent(a,b,c){if(this.Ba.has(a)){b=_.Xb(c,b.serialize());a=[...this.Ba.get(a)];for(const d of a)d(b)}}sendMessage(a){a=tnD(a);if(this.Ka===null||this.targetOrigin===null)if(_.We(Error("wD")),knD)return!1;var b;const c=(b=this.Ka)!=null?b:this.window.get().parent;let d;b=(d=this.targetOrigin)!=null?
+d:"chrome-untrusted://lens";c.postMessage(a,b);return!0}});
+_.v();
+});
+// Google Inc.

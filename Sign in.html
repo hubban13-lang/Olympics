@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="jquery-3.7.1.min.js"></script>
+<style>
+body {
+    background-color: #f8f9fa;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    overflow: hidden;
+}
+.container {
+    display: flex;
+    border-radius: 10px;
+    height: 530px;
+    width: 784px;
+    border: 2px solid black;
+    background-color: #000000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin: 100px auto;
+}
+.image {
+    background: url('/images/premium_photo-1674163252678-eb3ae8ca5b46.avif');
+    display: flex;
+    height: 500px;
+    width: 400px;
+    border-radius: 10px;
+    margin: 8px;
+    overflow: hidden;
+}
+.image img {
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    object-position: left;
+}
+.form {
+    width: 400px;
+    height: 480px;
+    background-color: #000000;
+    border-radius: 10px;
+    padding-top: 20px;
+}
+h2 {
+    color: white;
+    text-align: center;
+}
+p {
+    text-align: center;
+    color: rgb(121, 121, 121);
+    margin-top: 5px;
+}
+input {
+    margin: 8px 10px;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #3B3B50;
+    color: white;
+    border: 2px solid #000000;
+    transition: 0.3s ease;
+}
+input:focus {
+    background-color: rgb(32, 27, 52);
+    outline: none;
+}
+input:hover {
+    transform: scale(1.03);
+    border-color: #e5e5e5;
+}
+button {
+    height: 40px;
+    width: 350px;
+    background-color: rgb(27, 91, 159);
+    border-radius: 5px;
+    -webkit-text-fill-color: white;
+    margin: 10px;
+    transition: 0.3s ease;
+    border: 2px rgb(27, 91, 159);
+    cursor: pointer;
+}
+button:hover {
+    transform: scale(1.05);
+    background-color: #7b74ff;
+    box-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
+}
+.emailpass input {
+    width: 330px;
+}
+.google button {
+    border: 2px solid white;
+    background-color:#1E1B29;
+    width: 160px;
+    margin-right: 10px;
+}
+.divider {
+    text-align: center;
+    margin: 10px 0;
+    color: rgb(136, 136, 136);
+}
+label {
+    color: rgb(123, 123, 123);
+    margin-left: 10px;
+}
+.name-inputs {
+    display: flex;
+    gap: 10px;
+    margin: 8px 10px;
+}
+.name-inputs input {
+    flex: 1;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="image" style=" box-shadow: 0 0 15px rgba(100, 100, 100, 0.5);">
+        <img src="/images/pexels-cottonbro-10350366.jpg" alt="">
+    </div>
+
+    <div class="form" >
+        <h2>Create your account</h2>
+        <p>Already have an account? <a href="">Log in</a></p>
+
+        <form id="form">
+            <div class="name-inputs" style="margin-bottom: -2px; width: 160px;">
+                <input type="text" name="first-name" id="fname" placeholder="First name" style="margin-left: -2px; width: 150px;">
+                <input type="text" name="second-name" id="lname" placeholder="Second name" style="margin-left: -10px; width: 150px;">
+            </div>
+
+            <div class="emailpass">
+                <input type="email" name="email" id="email" placeholder="Email"><br>
+                <input type="password" name="password" id="password" placeholder="Password"><br><br>
+            </div>
+
+            <label>
+                <input type="checkbox"> I agree to the terms and conditions
+            </label><br>
+
+            <button type="submit" id="Signup">Sign Up</button>
+        </form>
+
+        <div class="divider">---------------- Register with ----------------</div>
+
+        <div class="google">
+            <button type="button"><i class="fa-brands fa-google"></i> Google</button>
+            <button><i class="fa-brands fa-apple"></i> Apple</button>
+        </div>
+    </div>
+</div>
+<script>
+$(document).ready(function() {
+    $('#Signup').click(function(e) {
+        e.preventDefault(); // prevent form submission
+
+        // Reset previous input borders
+        $('input').css('border', '2px solid #000000');
+
+        // Get input values
+        let fname = $('#fname').val().trim();
+        let lname = $('#lname').val().trim();
+        let email = $('#email').val().trim();
+        let password = $('#password').val().trim();
+
+        // Validate inputs
+        if (fname === "") {
+            $('#fname').css('border', '2px solid red');
+            toastr.error('Please fill in all fields!', 'Missing Information');
+            return;
+        }
+
+        if (lname === "") {
+            $('#lname').css('border', '2px solid red');
+            toastr.error('Please fill in all fields!', 'Missing Information');
+            return;
+        }
+
+        if (email === "") {
+            $('#email').css('border', '2px solid red');
+            toastr.error('Please fill in all fields!', 'Missing Information');
+            return;
+        }
+
+        if (password === "") {
+            $('#password').css('border', '2px solid red');
+            toastr.error('Please fill in all fields!', 'Missing Information');
+            return;
+        }
+
+        // All fields filled → success popup
+        Swal.fire({
+            icon: 'success',
+            title: 'Account Created!',
+            text: 'Your account has been successfully created.',
+            confirmButtonText: 'OK'
+        });
+    });
+});
+</script>
+
+
+
+</body>
+</html>

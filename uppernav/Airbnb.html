@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OlympicStays | Book Olympic Experiences</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+  
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0085C7;
+            --secondary: #F4C300;
+            --accent1: #009F3D;
+            --accent2: #DF0024;
+            --accent3: #000000;
+            --light-bg: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #666;
+            --card-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+            --button-hover: rgba(0, 133, 199, 0.1);
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .logo-rings {
+            display: flex;
+            gap: 3px;
+        }
+
+        .ring {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 3px solid;
+        }
+
+        .ring-blue { border-color: var(--primary); }
+        .ring-yellow { border-color: var(--secondary); }
+        .ring-black { border-color: var(--accent3); }
+        .ring-green { border-color: var(--accent1); }
+        .ring-red { border-color: var(--accent2); }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+            background-color: var(--button-hover);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #006fa3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 133, 199, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--button-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent2);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #c0001a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(223, 0, 36, 0.3);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-large {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .search-btn {
+            align-self: flex-end;
+            background-color: var(--accent2);
+            color: white;
+            padding: 12px 25px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1790&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Action Buttons Section */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0 40px;
+        }
+
+        /* Experiences Grid */
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .experience-card {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .card-title:hover {
+            color: var(--primary);
+        }
+
+        .card-description {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            flex-grow: 1;
+        }
+
+        .card-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .card-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .rating-stars {
+            color: var(--secondary);
+        }
+
+        .card-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .wishlist-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .wishlist-btn.active, .wishlist-btn:hover {
+            color: var(--accent2);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            min-width: 150px;
+            text-align: center;
+            padding: 20px 15px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover, .category-card.active {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* View More Button */
+        .view-more {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ccc;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 5px 0;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .close-modal:hover {
+            color: var(--accent2);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent1);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 3000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .experiences-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .experiences-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .card-buttons {
+                flex-direction: column;
+            }
+            
+            .card-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="uppernav" style="background:#000000; color:white; position:sticky; top:0; z-index:1000;">
+  <div class="uppernav-container" style="max-width:1400px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:8px 20px; flex-wrap:wrap;">
+    
+    <!-- Logo -->
+    <img src="/images/airbnb.png" alt="Logo" class="upper-logo" style="height:40px; flex-shrink:0; margin-left: -60px; gap: 300px; margin-right: 150px;">
+
+    <!-- Links -->
+    <ul class="upper-links" style=" margin-left: -20px;             list-style:none; display:flex; gap:18px; margin:0; padding:0; flex-wrap:wrap; flex-grow:1; justify-content:center;">
+      <li><a href="IOC.html" style=" margin-left: -530px;           text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">IOC</a></li>
+      <li><a href="Milano Cortina 2026.html" style=" margin-left:-500px; text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">Milano Cortina 2026</a></li>
+      <li><a href="LA 2028.html" style=" margin-left:-360px ;             text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">LA 2028</a></li>
+      <li><a href="Brisbane 2032.html" style="margin-left: -300px ;        text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">Brisbane 2032</a></li>
+      <li><a href="Museum.html" style=" margin-left: -200px ;              text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">Museum</a></li>
+       <li><a href="Shop.html" style=" margin-left: -135px ;              text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">Shop</a></li>
+        <li><a href="Airbnb.html" style=" margin-left: -100px ;              text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">Airbnb</a></li>
+         <li><a href="Olympic Refuge Foundation.html" style=" margin-left: -70px ;              text-decoration:none; color:white; font-weight:400; font-size:0.95rem;">Olympic Refuge Foundation</a></li>
+    </ul>
+
+    <!-- Sign In -->
+    <a href="Sign in.html" class="signin-btn" style="text-decoration:none; color:white; font-weight:500; font-size:0.95rem; display:flex; align-items:center; gap:5px; flex-shrink:0;">
+      <i class="fa-regular fa-user"></i> Sign In
+    </a>
+
+  </div>
+</nav>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo" id="homeLogo">
+                    <div class="logo-rings">
+                        <div class="ring ring-blue"></div>
+                        <div class="ring ring-yellow"></div>
+                        <div class="ring ring-black"></div>
+                        <div class="ring ring-green"></div>
+                        <div class="ring ring-red"></div>
+                    </div>
+                    <span>AIRBNB</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#" class="active" id="homeNav"><i class="fas fa-home"></i> Home</a>
+                    <a href="#" id="exploreNav"><i class="fas fa-search"></i> Explore</a>
+                    <a href="#" id="wishlistNav"><i class="fas fa-heart"></i> Wishlist <span id="wishlistCount">0</span></a>
+                    <a href="#" id="alertsNav"><i class="fas fa-bell"></i> Alerts</a>
+                    <a href="#" id="profileNav"><i class="fas fa-user-circle"></i> Profile</a>
+                </div>
+                
+                <div class="user-menu">
+                    <button class="btn btn-secondary btn-small" id="hostBtn">
+                        <i class="fas fa-home"></i> Become a host
+                    </button>
+                    <button class="btn btn-primary btn-small" id="languageBtn">
+                        <i class="fas fa-globe"></i> <span id="languageText">EN</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Experience the Olympic Spirit</h1>
+            <p>Book unique accommodations, event tickets, and athlete-led experiences in Olympic host cities around the world.</p>
+            <button class="btn btn-accent btn-large" id="exploreBtn">
+                <i class="fas fa-trophy"></i> Explore Olympic Experiences
+            </button>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons">
+            <button class="btn btn-primary" id="viewAllBtn">
+                <i class="fas fa-eye"></i> View All Experiences
+            </button>
+            <button class="btn btn-secondary" id="filterBtn">
+                <i class="fas fa-filter"></i> Filter by Price
+            </button>
+            <button class="btn btn-secondary" id="sortBtn">
+                <i class="fas fa-sort-amount-down"></i> Sort by Rating
+            </button>
+            <button class="btn btn-accent" id="dealsBtn">
+                <i class="fas fa-bolt"></i> View Today's Deals
+            </button>
+            <button class="btn btn-secondary" id="clearFiltersBtn">
+                <i class="fas fa-times"></i> Clear Filters
+            </button>
+        </section>
+
+        <!-- Search Bar -->
+        <section class="search-container">
+            <h2 style="margin-bottom: 20px;">Find your Olympic experience</h2>
+            <form class="search-form" id="searchForm">
+                <div class="form-group">
+                    <label for="destination"><i class="fas fa-map-marker-alt"></i> Destination</label>
+                    <input type="text" id="destination" class="form-control" placeholder="Any Olympic city">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dates"><i class="fas fa-calendar-alt"></i> Dates</label>
+                    <input type="text" id="dates" class="form-control" placeholder="Select dates">
+                </div>
+                
+                <div class="form-group">
+                    <label for="guests"><i class="fas fa-users"></i> Guests</label>
+                    <select id="guests" class="form-control">
+                        <option>1 guest</option>
+                        <option>2 guests</option>
+                        <option>3 guests</option>
+                        <option>4+ guests</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category"><i class="fas fa-filter"></i> Category</label>
+                    <select id="category" class="form-control">
+                        <option>Any category</option>
+                        <option>Accommodation</option>
+                        <option>Event Tickets</option>
+                        <option>Athlete Experiences</option>
+                        <option>Stadium Tours</option>
+                        <option>Dining Experience</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn search-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </form>
+        </section>
+
+        <!-- Categories -->
+        <section>
+            <h2 class="section-title"><i class="fas fa-list"></i> Browse by category</h2>
+            <div class="categories">
+                <div class="category-card active" data-category="all">
+                    <div class="category-icon"><i class="fas fa-star"></i></div>
+                    <h3>All</h3>
+                    <p>View all</p>
+                </div>
+                
+                <div class="category-card" data-category="accommodation">
+                    <div class="category-icon"><i class="fas fa-home"></i></div>
+                    <h3>Accommodations</h3>
+                    <p>Near venues</p>
+                </div>
+                
+                <div class="category-card" data-category="tickets">
+                    <div class="category-icon"><i class="fas fa-ticket-alt"></i></div>
+                    <h3>Event Tickets</h3>
+                    <p>Premium seats</p>
+                </div>
+                
+                <div class="category-card" data-category="athlete">
+                    <div class="category-icon"><i class="fas fa-running"></i></div>
+                    <h3>Athlete Experiences</h3>
+                    <p>Train with pros</p>
+                </div>
+                
+                <div class="category-card" data-category="dining">
+                    <div class="category-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Olympic Dining</h3>
+                    <p>Chef experiences</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiences Grid - 9 Cards in 3 Rows -->
+        <section>
+            <h2 class="section-title"><i class="fas fa-fire"></i> Popular Olympic experiences</h2>
+            <div class="experiences-grid" id="experiencesGrid">
+                <!-- Cards will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- View More Button -->
+        <div class="view-more">
+            <button class="btn btn-primary btn-large" id="loadMoreBtn">
+                <i class="fas fa-plus"></i> Load More Experiences
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal for Experience Details -->
+    <div class="modal" id="experienceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Experience Details</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div id="modalBody">
+                <!-- Content will be loaded by JavaScript -->
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+                <button class="btn btn-primary" id="modalBookBtn">Book Now</button>
+                <button class="btn btn-secondary" id="modalCloseBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div id="toastMessage">Action completed successfully!</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AIRBNB</h3>
+                    <p>Your gateway to authentic Olympic experiences around the world. Book accommodations, events, and unique activities hosted by locals and athletes.</p>
+                    <div class="logo-rings" style="margin-top: 15px;">
+                        <div class="ring ring-blue"></div>
+                        <div class="ring ring-yellow"></div>
+                        <div class="ring ring-black"></div>
+                        <div class="ring ring-green"></div>
+                        <div class="ring ring-red"></div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-city="paris">Paris 2024</a></li>
+                        <li><a href="#" class="footer-link" data-city="milan">Milan-Cortina 2026</a></li>
+                        <li><a href="#" class="footer-link" data-city="la">Los Angeles 2028</a></li>
+                        <li><a href="#" class="footer-link" data-city="brisbane">Brisbane 2032</a></li>
+                        <li><a href="#" class="footer-link" data-city="past">Past Olympic Cities</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Hosting</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-page="host">Become a host</a></li>
+                        <li><a href="#" class="footer-link" data-page="experience">Host an experience</a></li>
+                        <li><a href="#" class="footer-link" data-page="responsible">Responsible hosting</a></li>
+                        <li><a href="#" class="footer-link" data-page="resources">Resource Center</a></li>
+                        <li><a href="#" class="footer-link" data-page="community">Community Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link" data-page="help">Help Center</a></li>
+                        <li><a href="#" class="footer-link" data-page="safety">Safety information</a></li>
+                        <li><a href="#" class="footer-link" data-page="cancellation">Cancellation options</a></li>
+                        <li><a href="#" class="footer-link" data-page="report">Report a concern</a></li>
+                        <li><a href="#" class="footer-link" data-page="accessibility">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 OlympicStays, Inc. This is a demo project. Not affiliated with the International Olympic Committee.</p>
+                <p style="margin-top: 5px;">All references to Olympic properties are used for illustrative purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for 9 Olympic experiences
+        const experiences = [
+            {
+                id: 1,
+                title: "Stadium View Luxury Apartment",
+                category: "accommodation",
+                description: "Stay steps away from the Olympic Stadium with breathtaking views of the games. This luxury apartment features modern amenities, a full kitchen, and premium furnishings.",
+                price: 245,
+                unit: "/ night",
+                rating: 4.87,
+                location: "Paris 2024",
+                guests: 4,
+                image: "https://images.unsplash.com/photo-1547949003-9792a18a2601?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Located just 500m from the Olympic Stadium, this apartment offers unparalleled access to events. Includes high-speed WiFi, air conditioning, and concierge service."
+            },
+            {
+                id: 2,
+                title: "Swim Training with Gold Medalist",
+                category: "athlete",
+                description: "2-hour private swimming session with Olympic champion Michael Andrews. Improve your technique and learn from the best in the sport.",
+                price: 320,
+                unit: "/ person",
+                rating: 5.0,
+                location: "Tokyo 2020",
+                duration: "2 hours",
+                image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Train at the official Tokyo Aquatics Centre. Session includes video analysis, personalized feedback, and access to Olympic-grade facilities."
+            },
+            {
+                id: 3,
+                title: "Basketball Finals - Premium Seats",
+                category: "tickets",
+                description: "Courtside seats for the Olympic basketball finals. Includes VIP lounge access, complimentary refreshments, and meet-and-greet opportunity.",
+                price: 1850,
+                unit: "/ ticket",
+                rating: 4.2,
+                location: "Los Angeles 2028",
+                section: "Courtside",
+                image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Premium courtside seating with unobstructed views. Package includes pre-game hospitality, official program, and commemorative merchandise."
+            },
+            {
+                id: 4,
+                title: "Gold Medal Chef's Table",
+                category: "dining",
+                description: "Private dining with Olympic chef medalist. 5-course meal with wine pairing in an exclusive setting overlooking the Olympic Park.",
+                price: 180,
+                unit: "/ person",
+                rating: 4.7,
+                location: "Paris 2024",
+                duration: "3 hours",
+                image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Experience culinary excellence with Chef Martin, gold medalist in the 2012 Culinary Olympics. Menu features locally sourced ingredients with wine pairings selected by a sommelier."
+            },
+            {
+                id: 5,
+                title: "Olympic Village Studio",
+                category: "accommodation",
+                description: "Authentic Olympic Village studio apartment used by athletes during games. Experience living like an Olympian with memorabilia from past residents.",
+                price: 190,
+                unit: "/ night",
+                rating: 4.0,
+                location: "Tokyo 2020",
+                guests: 2,
+                image: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Stay in the actual apartment used by athletes during the Tokyo 2020 Olympics. Features Olympic-themed decor, fitness equipment, and access to Village amenities."
+            },
+            {
+                id: 6,
+                title: "Track & Field Training Session",
+                category: "athlete",
+                description: "Training session with Olympic sprinter on official Olympic track facilities. Perfect for aspiring athletes or fitness enthusiasts.",
+                price: 150,
+                unit: "/ person",
+                rating: 5.0,
+                location: "London 2012",
+                duration: "90 minutes",
+                image: "https://images.unsplash.com/photo-1530549387789-4c1017266635?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Train at the London Olympic Stadium with Sarah Johnson, 400m silver medalist. Session includes warm-up, technique work, and timed sprints with professional feedback."
+            },
+            {
+                id: 7,
+                title: "Opening Ceremony VIP Package",
+                category: "tickets",
+                description: "VIP tickets to the Olympic opening ceremony with exclusive after-party access, gourmet dining, and celebrity sightings.",
+                price: 2500,
+                unit: "/ ticket",
+                rating: 4.8,
+                location: "Paris 2024",
+                section: "VIP Box",
+             image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+
+                details: "Ultimate opening ceremony experience with premium seating, private lounge access, gourmet catering, open bar, and transportation to exclusive after-party."
+            },
+            {
+                id: 8,
+                title: "Olympic Cafe Breakfast",
+                category: "dining",
+                description: "Breakfast at cafe frequented by Olympic athletes during training. Menu designed by sports nutritionists for optimal performance.",
+                price: 45,
+                unit: "/ person",
+                rating: 4.1,
+                location: "Tokyo 2020",
+                duration: "1 hour",
+                image: "https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Enjoy the 'Athlete's Breakfast' at the famous Tokyo Olympic Cafe. Includes nutritionist-designed meal, coffee, and conversation with former Olympians who frequent the cafe."
+            },
+            {
+                id: 9,
+                title: "Behind the Scenes: Olympic Museum",
+                category: "athlete",
+                description: "Exclusive access to Olympic Museum archives with a former athlete guide. See artifacts not available to the general public.",
+                price: 75,
+                unit: "/ person",
+                rating: 4.6,
+                location: "Lausanne",
+                duration: "3-hour tour",
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                details: "Private tour of the Olympic Museum in Lausanne with former Olympian guide. Includes access to restricted archives, handling of Olympic torches, and viewing of rare memorabilia."
+            }
+        ];
+
+        // State management
+        let wishlist = [];
+        let currentCategory = 'all';
+        let language = 'EN';
+        let currentModalExperienceId = null;
+
+        // DOM elements
+        const experiencesGrid = document.getElementById('experiencesGrid');
+        const wishlistCount = document.getElementById('wishlistCount');
+        const languageBtn = document.getElementById('languageBtn');
+        const languageText = document.getElementById('languageText');
+        const experienceModal = document.getElementById('experienceModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalBookBtn = document.getElementById('modalBookBtn');
+        const closeModal = document.getElementById('closeModal');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Initialize the page
+        function init() {
+            renderExperiences();
+            setupEventListeners();
+            updateWishlistCount();
+        }
+
+        // Render experiences to the grid
+        function renderExperiences() {
+            experiencesGrid.innerHTML = '';
+            
+            const filteredExperiences = currentCategory === 'all' 
+                ? experiences 
+                : experiences.filter(exp => exp.category === currentCategory);
+            
+            filteredExperiences.forEach(experience => {
+                const isInWishlist = wishlist.includes(experience.id);
+                
+                const card = document.createElement('div');
+                card.className = 'experience-card';
+                card.setAttribute('data-category', experience.category);
+                card.setAttribute('data-id', experience.id);
+                
+                card.innerHTML = `
+                    <img src="${experience.image}" alt="${experience.title}" class="card-img" data-id="${experience.id}">
+                    <div class="card-content">
+                        <div class="card-category"><i class="fas ${getCategoryIcon(experience.category)}"></i> ${getCategoryName(experience.category)}</div>
+                        <h3 class="card-title" data-id="${experience.id}">${experience.title}</h3>
+                        <p class="card-description">${experience.description}</p>
+                        <div class="card-price">$${experience.price} <span class="price-unit">${experience.unit}</span></div>
+                        <div class="card-rating">
+                            <div class="rating-stars">
+                                ${renderStars(experience.rating)}
+                            </div>
+                            <span>${experience.rating} · ${experience.location}</span>
+                        </div>
+                        <div class="card-buttons">
+                            <button class="btn btn-primary btn-small book-btn" data-id="${experience.id}">
+                                <i class="fas fa-calendar-check"></i> Book Now
+                            </button>
+                            <button class="btn btn-secondary btn-small details-btn" data-id="${experience.id}">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                        <div class="card-footer">
+                            <span><i class="fas ${experience.guests ? 'fa-user-friends' : (experience.duration ? 'fa-clock' : 'fa-chair')}"></i> ${experience.guests ? `${experience.guests} guests` : (experience.duration ? experience.duration : (experience.section || 'Premium'))}</span>
+                            <button class="wishlist-btn ${isInWishlist ? 'active' : ''}" data-id="${experience.id}">
+                                <i class="${isInWishlist ? 'fas' : 'far'} fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                experiencesGrid.appendChild(card);
+            });
+        }
+
+        // Helper functions
+        function getCategoryIcon(category) {
+            const icons = {
+                'accommodation': 'fa-home',
+                'tickets': 'fa-ticket-alt',
+                'athlete': 'fa-running',
+                'dining': 'fa-utensils'
+            };
+            return icons[category] || 'fa-star';
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'accommodation': 'ACCOMMODATION',
+                'tickets': 'EVENT TICKETS',
+                'athlete': 'ATHLETE EXPERIENCE',
+                'dining': 'DINING EXPERIENCE'
+            };
+            return names[category] || 'EXPERIENCE';
+        }
+
+        function renderStars(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.style.backgroundColor = type === 'success' ? 'var(--accent1)' : 'var(--accent2)';
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Update wishlist count
+        function updateWishlistCount() {
+            wishlistCount.textContent = wishlist.length;
+        }
+
+        // Show experience modal
+        function showExperienceModal(experienceId) {
+            const experience = experiences.find(exp => exp.id === experienceId);
+            if (!experience) return;
+            
+            currentModalExperienceId = experienceId;
+            modalTitle.textContent = experience.title;
+            
+            modalBody.innerHTML = `
+                <img src="${experience.image}" alt="${experience.title}" style="width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+                <p><strong>Category:</strong> ${getCategoryName(experience.category)}</p>
+                <p><strong>Price:</strong> $${experience.price} ${experience.unit}</p>
+                <p><strong>Rating:</strong> ${experience.rating}/5</p>
+                <p><strong>Location:</strong> ${experience.location}</p>
+                <p><strong>Details:</strong> ${experience.details}</p>
+            `;
+            
+            experienceModal.style.display = 'flex';
+        }
+
+        // Setup all event listeners
+        function setupEventListeners() {
+            // Navigation buttons
+            document.getElementById('homeLogo').addEventListener('click', () => {
+                showToast('Navigating to home');
+                document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                document.getElementById('homeNav').classList.add('active');
+            });
+            
+            document.getElementById('homeNav').addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('Already on home page');
+                document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                e.target.classList.add('active');
+            });
+            
+            document.getElementById('exploreNav').addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('Navigating to explore page');
+                document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                e.target.classList.add('active');
+            });
+            
+            document.getElementById('wishlistNav').addEventListener('click', (e) => {
+                e.preventDefault();
+                if (wishlist.length === 0) {
+                    showToast('Your wishlist is empty', 'info');
+                } else {
+                    showToast(`Viewing ${wishlist.length} wishlisted items`);
+                }
+                document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                e.target.classList.add('active');
+            });
+            
+            document.getElementById('alertsNav').addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('No new alerts', 'info');
+                document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                e.target.classList.add('active');
+            });
+            
+            document.getElementById('profileNav').addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('Opening profile settings');
+                document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+                e.target.classList.add('active');
+            });
+            
+            // User menu buttons
+            document.getElementById('hostBtn').addEventListener('click', () => {
+                showToast('Opening host registration form');
+            });
+            
+            document.getElementById('languageBtn').addEventListener('click', () => {
+                language = language === 'EN' ? 'FR' : 'EN';
+                languageText.textContent = language;
+                showToast(`Language changed to ${language}`);
+            });
+            
+            // Hero button
+            document.getElementById('exploreBtn').addEventListener('click', () => {
+                showToast('Exploring all Olympic experiences');
+                document.getElementById('experiencesGrid').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Action buttons
+            document.getElementById('viewAllBtn').addEventListener('click', () => {
+                currentCategory = 'all';
+                document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+                document.querySelector('.category-card[data-category="all"]').classList.add('active');
+                renderExperiences();
+                showToast('Showing all experiences');
+            });
+            
+            document.getElementById('filterBtn').addEventListener('click', () => {
+                const price = prompt('Enter maximum price (in $):', '500');
+                if (price && !isNaN(price)) {
+                    showToast(`Filtering experiences under $${price}`);
+                    // In a real app, you would filter the experiences here
+                }
+            });
+            
+            document.getElementById('sortBtn').addEventListener('click', () => {
+                showToast('Sorting by highest rating');
+                // In a real app, you would sort the experiences here
+            });
+            
+            document.getElementById('dealsBtn').addEventListener('click', () => {
+                showToast('Showing today\'s special deals');
+                // In a real app, you would filter for deals here
+            });
+            
+            document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+                currentCategory = 'all';
+                document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+                document.querySelector('.category-card[data-category="all"]').classList.add('active');
+                document.getElementById('destination').value = '';
+                document.getElementById('dates').value = '';
+                document.getElementById('guests').value = '1 guest';
+                document.getElementById('category').value = 'Any category';
+                renderExperiences();
+                showToast('All filters cleared');
+            });
+            
+            // Search form
+            document.getElementById('searchForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const destination = document.getElementById('destination').value || 'any destination';
+                const category = document.getElementById('category').value;
+                const guests = document.getElementById('guests').value;
+                showToast(`Searching for ${category} in ${destination} for ${guests.toLowerCase()}`);
+            });
+            
+            // Category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const category = card.getAttribute('data-category');
+                    currentCategory = category;
+                    document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    renderExperiences();
+                    showToast(`Showing ${category === 'all' ? 'all' : category} experiences`);
+                });
+            });
+            
+            // Load more button
+            document.getElementById('loadMoreBtn').addEventListener('click', () => {
+                showToast('Loading more experiences...');
+                // In a real app, you would load more experiences here
+                setTimeout(() => {
+                    showToast('More experiences loaded!');
+                }, 1000);
+            });
+            
+            // Footer links
+            document.querySelectorAll('.footer-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const city = link.getAttribute('data-city');
+                    const page = link.getAttribute('data-page');
+                    if (city) {
+                        showToast(`Showing Olympic experiences in ${city}`);
+                    } else if (page) {
+                        showToast(`Navigating to ${page} page`);
+                    }
+                });
+            });
+            
+            // Modal buttons
+            closeModal.addEventListener('click', () => {
+                experienceModal.style.display = 'none';
+            });
+            
+            modalCloseBtn.addEventListener('click', () => {
+                experienceModal.style.display = 'none';
+            });
+            
+            modalBookBtn.addEventListener('click', () => {
+                if (currentModalExperienceId) {
+                    const experience = experiences.find(exp => exp.id === currentModalExperienceId);
+                    showToast(`Booking ${experience.title} for $${experience.price}${experience.unit}`);
+                    experienceModal.style.display = 'none';
+                }
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === experienceModal) {
+                    experienceModal.style.display = 'none';
+                }
+            });
+            
+            // Delegated event listeners for dynamic content
+            experiencesGrid.addEventListener('click', (e) => {
+                const target = e.target;
+                const id = parseInt(target.getAttribute('data-id') || target.closest('[data-id]')?.getAttribute('data-id'));
+                
+                if (!id) return;
+                
+                // Book button
+                if (target.classList.contains('book-btn') || target.closest('.book-btn')) {
+                    const experience = experiences.find(exp => exp.id === id);
+                    showToast(`Initiating booking for ${experience.title}`, 'success');
+                }
+                
+                // Details button
+                if (target.classList.contains('details-btn') || target.closest('.details-btn')) {
+                    showExperienceModal(id);
+                }
+                
+                // Wishlist button
+                if (target.classList.contains('wishlist-btn') || target.closest('.wishlist-btn')) {
+                    const index = wishlist.indexOf(id);
+                    const experience = experiences.find(exp => exp.id === id);
+                    
+                    if (index === -1) {
+                        wishlist.push(id);
+                        showToast(`${experience.title} added to wishlist`, 'success');
+                    } else {
+                        wishlist.splice(index, 1);
+                        showToast(`${experience.title} removed from wishlist`, 'info');
+                    }
+                    
+                    updateWishlistCount();
+                    renderExperiences();
+                }
+                
+                // Card image or title click
+                if (target.classList.contains('card-img') || target.classList.contains('card-title')) {
+                    showExperienceModal(id);
+                }
+            });
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+    <script>
+  // Language toggle
+  const languageBtn = document.getElementById('languageBtn');
+  const languageText = document.getElementById('languageText');
+  languageBtn.addEventListener('click', () => {
+    languageText.textContent = languageText.textContent === 'EN' ? 'FR' : 'EN';
+    alert('Language changed to ' + languageText.textContent);
+  });
+
+  // Wishlist count demo
+  const wishlistCount = document.getElementById('wishlistCount');
+  const navLinks = document.querySelectorAll('#navLinks a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      if(link.textContent.includes('Wishlist')){
+        alert('Viewing wishlist items: ' + wishlistCount.textContent);
+      }
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // Become host demo
+  document.getElementById('hostBtn').addEventListener('click', () => {
+    alert('Opening host registration form');
+  });
+
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinksDiv = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    if(navLinksDiv.style.display === 'flex') {
+      navLinksDiv.style.display = 'none';
+    } else {
+      navLinksDiv.style.display = 'flex';
+      navLinksDiv.style.flexDirection = 'column';
+      navLinksDiv.style.gap = '10px';
+    }
+  });
+
+  // Responsive toggle
+  function handleResize(){
+    if(window.innerWidth < 768){
+      hamburger.style.display = 'flex';
+      navLinksDiv.style.display = 'none';
+    } else {
+      hamburger.style.display = 'none';
+      navLinksDiv.style.display = 'flex';
+      navLinksDiv.style.flexDirection = 'row';
+      navLinksDiv.style.gap = '25px';
+    }
+  }
+  window.addEventListener('resize', handleResize);
+  handleResize();
+</script>
+</body>
+</html>

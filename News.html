@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+</head>
+
+<style>
+body{
+  background-color: #f8f9fa;;
+}
+.uppernav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgb(234, 234, 234);
+    transition: transform 0.3s ease;
+    padding: 0.35rem 0; /* adjust height like Olympic */
+}
+
+.uppernav.hide {
+    transform: translateY(-100%);
+}
+.nav-link {
+    margin-right: 1rem; /* spacing between links */
+}
+
+.mainnav {
+    position: sticky;
+    top: 50px; 
+    transition: top 0.3s ease;
+    z-index: 999;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+
+
+body {
+    padding-top: 50px; 
+}
+</style>
+
+<body>
+
+
+<nav class="uppernav" >
+  <div class="container d-flex align-items-center justify-content-between">
+
+    <!-- Left links -->
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/IOC.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">IOC</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Milano Cortina 2026.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Milano Cortina 2026</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/LA 2028.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">LA 2028</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Brisbane 2032.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Brisbane 2032</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Museum.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Museum</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Shop.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Shop</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Airbnb.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Airbnb</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Olympic Refuge Foundation.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Olympic Refuge Foundation</a></li>
+    </ul>
+
+    <!-- Right Sign In button -->
+    <a class="btn text-dark" href="Sign in.html" style="font-weight: 600;">
+     <i class="fa-regular fa-user"></i>Sign In
+    </a>
+
+  </div>
+</nav>
+
+
+
+
+<nav class="navbar mainnav">
+    <div class="container d-flex align-items-center">
+        <a href="/Olympic Games.html"><img src="/download.png" alt="" style="height: 65px; width: 120px; margin-left: -120px;"></a>
+
+        <ul class="nav mx-auto">
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Olympic Games.html">Olympic Games</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Athletes.html">Athletes</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Sport.html">Sport</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="News.html">News</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Olympic Channel.html">Olympic Channel</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Lets move.html">Lets move</a></li>
+        </ul>
+
+        <a class="btn btn-black" style="margin-left: 100px; margin-right: -70px;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+
+        <a class="btn btn-primary" style="margin-left: 100px; margin-right: -110px;">
+            <i class="fa-solid fa-list"></i>
+        </a>
+    </div>
+</nav>
+
+
+<div style=" background:#f8f9fa;">
+   
+<h1 style="font-family: Impact, Arial Narrow, sans-serif; margin: 50px; font-size: 80px; font-weight: 400; transform: scaleX(0.8); transform-origin: left;">
+  TOP STORIES
+</h1>
+<div style="
+  margin: 50px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+">
+
+  <!-- Image 1 -->
+  <div style="width: 850px;">
+    <img src="/images/1news.avif" alt=""
+         style="height: 500px; width: 100%; object-fit: cover;">
+    <a href="/videos/extra linking/deervalley.html" style="
+      margin-top: 10px;
+      font-size: 25px;
+      font-weight: 600;
+      color: black;           
+      text-decoration: none;  
+    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+      Deer Valley freestyle ski World Cup moved due to weather
+    </a>
+  </div>
+
+  <!-- Image 2 -->
+  <div style="width: 400px;">
+    <img src="/images/news2.avif" alt=""
+         style="height: 500px; width: 100%; object-fit: cover;">
+    <a href="/videos/extra linking/balagi.html" style="
+      margin-top: 10px;
+      font-size: 25px;
+      font-weight: 600;
+      color: black;
+      text-decoration: none;
+    " onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
+     Olympian Balaji left out of India’s Davis Cup squad
+    </a>
+  </div>
+
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0;">
+
+  <!-- Video 1 -->
+  <div style="flex: 1; min-width: 300px; margin-left: 20px;">
+    <video width="100%" height="300" controls>
+      <source src="videos/U15_Africa_World_Baseball_Qualifiers_South_Africa_clinched_the_sole_ticket_to_represent_Africa_720P.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <a href="/videos/extra linking/baseballafrica.html"
+       style="display: block; margin-top: 10px; font-size: 22px; font-weight: 600; color: black; text-decoration: none;"
+       onmouseover="this.style.textDecoration='underline';"
+       onmouseout="this.style.textDecoration='none';">
+      Growth of baseball in Africa on display at U15 World Cup qualifier
+    </a>
+  </div>
+
+  <!-- Video 2 -->
+  <div style="flex: 1; min-width: 300px;">
+    <video width="100%" height="300" controls>
+      <source src="videos/Snow_in_short_supply_as_Italy_readies_to_host_the_Winter_Olympics_REUTERS_720P.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <a href="videos/extra linking/italy.html"
+       style="display: block; margin-top: 10px; font-size: 22px; font-weight: 600; color: black; text-decoration: none;"
+       onmouseover="this.style.textDecoration='underline';"
+       onmouseout="this.style.textDecoration='none';">
+      The story behind Italy's first ski lift
+    </a>
+  </div>
+
+  <!-- Video 3 -->
+  <div style="flex: 1; min-width: 300px; margin-right: 20px;">
+    <video width="100%" height="300" controls>
+      <source src="videos/Rankireddy_Shetty_and_Alfian_Fikri_collide_in_Group_B_1080P.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <a href="videos/extra linking/satwik.html"
+       style="display: block; margin-top: 10px; font-size: 22px; font-weight: 600; color: black; text-decoration: none;"
+       onmouseover="this.style.textDecoration='underline';"
+       onmouseout="this.style.textDecoration='none';">
+      Satwik-Chirag reflect on their ouster in semis | BWF World Tour Finals 2025
+    </a>
+  </div>
+
+</div>
+
+
+
+</div>
+
+<hr style="
+  width: 1300px;      
+  border: none;      
+  height: 1px;        
+  background-color: gray; 
+  margin: 40px auto;  
+">
+<h1 style="font-family: Impact, Arial Narrow, sans-serif; margin: 50px; font-size: 80px; font-weight: 400; transform: scaleX(0.8); transform-origin: left;">
+  Spotlight: Ink on Blades
+</h1>
+<div style="
+  margin: 50px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+">
+
+  <!-- Video 1 -->
+  <div style="flex: 1;">
+    <video width="100%" height="300" controls>
+      <source src="/videos/How_is_an_Olympic_Figure_Skating_program_created_Ink_on_Blades_Episode_1._1080P.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <a href="/videos/extra linking/Ink1.html" style="text-decoration: none; color: black;">
+      <p style="
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: 600;
+      ">
+        Ink on Blades: The making of an Olympic skate program - Episode 1
+      </p>
+    </a>
+  </div>
+
+  <!-- Video 2 -->
+  <div style="flex: 1;">
+    <video width="100%" height="300" controls>
+      <source src="/videos/Music_Movement_in_Olympic_Figure_Skating_Ink_on_Blades_Episode_2_1080P.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <a href="videos/extra linking/Ink2.html" style="text-decoration: none; color: black;">
+      <p style="
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: 600;
+      ">
+        Ink on Blades: Music and movement - Episode 2
+      </p>
+    </a>
+  </div>
+
+  <!-- Video 3 -->
+  <div style="flex: 1;">
+    <video width="100%" height="300" controls>
+      <source src="/videos/Creating_the_Narrative_on_Ice_Ink_on_Blades_Episode_3_1080P.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <a href="videos/extra linking/Ink3.html" style="text-decoration: none; color: black;">
+      <p style="
+        margin-top: 10px;
+        font-size: 22px;
+        font-weight: 600;
+      ">
+        Ink on Blades: Storytelling on ice - Episode 3
+      </p>
+    </a>
+  </div>
+
+</div>
+
+
+
+</div>
+<footer style="background-color:#212529;color:#f8f9fa;padding:50px 0 30px;margin-top:50px;  background: linear-gradient(180deg, #212529, #111);
+  color:#f8f9fa;
+  padding:50px 0 30px;
+  margin-top:50px;">
+
+  <div style="max-width:1200px;margin:auto;padding:0 20px;">
+
+    <!-- TOP -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;">
+
+      <!-- Logo -->
+      <div style="flex:1;min-width:220px;text-align:left;">
+        <a href="">
+          <img src="/images/olympci.svg" alt="Olympic Rings" style="height:100px;">
+        </a>
+      </div>
+
+      <!-- Olympics -->
+      <div style="flex:1;min-width:220px;">
+        <h5 style="color:#fff;margin-bottom:15px;">Olympics</h5>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/Olympic Games.html" style="color:#bbb;text-decoration:none;">Olympic Games</a></li>
+          <li><a href="/Athletes.html" style="color:#bbb;text-decoration:none;">Athletes</a></li>
+          <li><a href="/Sport.html" style="color:#bbb;text-decoration:none;">Sports</a></li>
+          <li><a href="/News.html" style="color:#bbb;text-decoration:none;">News</a></li>
+          <li><a href="/Olympic Channel.html" style="color:#bbb;text-decoration:none;">Channel</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div style="flex:1;min-width:220px;">
+        <h5 style="color:#fff;margin-bottom:15px;">Resources</h5>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/uppernav/Museum.html" style="color:#bbb;text-decoration:none;">Museum</a></li>
+          <li><a href="/uppernav/Shop.html" style="color:#bbb;text-decoration:none;">Shop</a></li>
+          <li><a href="/uppernav/Airbnb.html" style="color:#bbb;text-decoration:none;">Airbnb</a></li>
+          <li><a href="/uppernav/Olympic Refuge Foundation.html" style="color:#bbb;text-decoration:none;">Olympic Refuge Foundation</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div style="flex:1;min-width:220px;">
+        <h5 style="color:#fff;margin-bottom:15px;">Connect</h5>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/Footer/Connect/Contact.html" style="color:#bbb;text-decoration:none;">Contact</a></li>
+          <li><a href="/Footer/Connect/Privacy Policy.html" style="color:#bbb;text-decoration:none;">Privacy Policy</a></li>
+          <li><a href="/Footer/Connect/Terms of Use.html" style="color:#bbb;text-decoration:none;">Terms of Use</a></li>
+          <li><a href="/Footer/Connect/Help.html" style="color:#bbb;text-decoration:none;">Help</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr style="margin:30px 0;border-top:1px solid #ccc;">
+
+    <!-- BOTTOM -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+
+    
+
+      <!-- Buttons -->
+      <div style="display:flex;flex-wrap:wrap;gap:15px;justify-content:center;">
+        <button style="padding:10px 16px;border-radius:10px;background:#bbb;border:none;cursor:pointer;">
+          <i class="fa-brands fa-google"></i> Sign in with Google
+        </button>
+
+        <button style="padding:10px 16px;border-radius:10px;background:#000;color:#fff;border:1px solid #fff;cursor:pointer;">
+          <i class="fa-brands fa-apple"></i> Sign in with Apple
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+
+<style>
+/* Footer link hover effect */
+.footer-link {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Small adjustment for responsive spacing */
+@media (max-width: 768px) {
+  .footer-link {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+}
+</style>
+<script>
+let lastScroll = 0;
+const upperNav = document.querySelector('.uppernav');
+const mainNav = document.querySelector('.mainnav');
+
+window.addEventListener('scroll', () => {
+    const current = window.pageYOffset;
+
+    if (current === 0) {
+        upperNav.classList.remove('hide');
+        mainNav.style.top = "50px"; 
+    } else if (current > lastScroll) {
+        upperNav.classList.add('hide');
+        mainNav.style.top = "0px";  
+    }
+
+    lastScroll = current;
+});
+
+</script>
+
+
+</body>
+</html>

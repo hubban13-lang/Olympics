@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Olympic Mascots</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+  <link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <script src="/bootstrap-5.3.8-dist/js/bootstrap.min.js"></script>
+
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: url("/images/pexels-florian-thomschke-833330274-19436350.jpg") center/cover no-repeat; /* ✅ CHANGE IMAGE */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* CENTER CONTENT */
+.content {
+  position: relative;
+  max-width: 900px;
+  padding: 2rem;
+}
+
+.hero-title {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-text {
+  font-size: clamp(16px, 2.5vw, 22px);
+  line-height: 1.6;
+}
+
+/* NAVBARS (UNCHANGED) */
+.uppernav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgb(234, 234, 234);
+    transition: transform 0.3s ease;
+    padding: 0.35rem 0; /* adjust height like Olympic */
+}
+
+.uppernav.hide {
+    transform: translateY(-100%);
+}
+.nav-link {
+    margin-right: 1rem; /* spacing between links */
+}
+
+.mainnav {
+    position: sticky;
+    top: 50px; 
+    transition: top 0.3s ease;
+    z-index: 999;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+
+@media (max-width: 992px) {
+  .uppernav {
+    display: none;
+  }
+  .mainnav {
+    top: 0;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+<nav class="uppernav" >
+  <div class="container d-flex align-items-center justify-content-between">
+
+    <!-- Left links -->
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/IOC.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">IOC</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Milano Cortina 2026.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Milano Cortina 2026</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/LA 2028.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">LA 2028</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Brisbane 2032.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Brisbane 2032</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Museum.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Museum</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Shop.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Shop</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Airbnb.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Airbnb</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Olympic Refuge Foundation.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Olympic Refuge Foundation</a></li>
+    </ul>
+
+    <!-- Right Sign In button -->
+    <a class="btn text-dark" href="Sign in.html" style="font-weight: 600;">
+     <i class="fa-regular fa-user"></i>Sign In
+    </a>
+
+  </div>
+</nav>
+
+
+
+
+<nav class="navbar mainnav">
+    <div class="container d-flex align-items-center">
+        <a href="/Olympic Games.html"><img src="/download.png" alt="" style="height: 65px; width: 120px; margin-left: -120px;"></a>
+
+        <ul class="nav mx-auto">
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="index.html.html">Olympic Games</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Athletes.html">Athletes</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Sport.html">Sport</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="News.html">News</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Olympic Channel.html">Olympic Channel</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Lets move.html">Lets move</a></li>
+        </ul>
+
+        <a class="btn btn-black" style="margin-left: 100px; margin-right: -70px;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+
+        <a class="btn btn-primary" style="margin-left: 100px; margin-right: -110px;">
+            <i class="fa-solid fa-list"></i>
+        </a>
+    </div>
+</nav>
+
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="overlay"></div>
+
+  <div class="content">
+    <h1 class="hero-title">
+      WELCOME TO THE<br>OLYMPICS MASCOTS
+    </h1>
+
+    <p class="hero-text">
+      Olympic mascots are fun and symbolic characters that represent the spirit,
+      culture, and values of each Olympic Games. Introduced to engage young audiences
+      and celebrate the host nation’s identity, mascots have become a beloved part
+      of Olympic history worldwide.
+    </p>
+  </div>
+</section>
+
+<!-- SCROLL SCRIPT (UNCHANGED) -->
+<script>
+let lastScroll = 0;
+const upperNav = document.querySelector('.uppernav');
+const mainNav = document.querySelector('.mainnav');
+
+window.addEventListener('scroll', () => {
+  const current = window.pageYOffset;
+
+  if (current === 0) {
+    upperNav.classList.remove('hide');
+    mainNav.style.top = "50px";
+  } else if (current > lastScroll) {
+    upperNav.classList.add('hide');
+    mainNav.style.top = "0px";
+  }
+
+  lastScroll = current;
+});
+</script>
+<div class="container my-5">
+  <div class="row align-items-center">
+    
+    <!-- Left Heading -->
+    <div class="col-md-4">
+      <h2 class="fw-bold" style="font-weight: bold; font-size: 70px; color: #000000;">
+        Olympics Mascots
+      </h2>
+    </div>
+
+    <!-- Right Text -->
+    <div class="col-md-8">
+      <p>
+        Olympic mascots are symbolic characters created for each edition of the Games.
+        They represent the culture, heritage, and values of the host nation while inspiring
+        joy, excitement, and a sense of unity among athletes and fans around the world.
+      </p>
+      <p>
+        From the friendly and playful designs to the meaningful stories behind each mascot,
+        they serve as ambassadors of the Olympic spirit, celebrating friendship, excellence,
+        and the joy of sport.
+      </p>
+    </div>
+
+  </div>
+</div>
+<footer style="background-color: #212529; color: #f8f9fa; padding-top: 50px; padding-bottom: 30px; margin-top: 100px;">
+
+  <div style="width: 1200px; margin: auto;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+
+      <!-- Logo -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+       <i><a href=""><img src="/images/olympci.svg" alt="Olympic Rings" style="height: 100px; margin-left: 14px; background-color:#212529;"></a></i>
+
+
+        <p style="font-size: 14px; color: #bbb; margin-top: 5px;"></p>
+
+      </div>
+
+      <!-- Section 1 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+  <h5 style="color: #fff; margin-bottom: 15px;">Olympics</h5>
+  <ul style="list-style: none; padding: 0; margin: 0;">
+    <li><a href="/Olympic Games.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Olympic Games</a></li>
+           
+    <li><a href="/Athletes.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Athletes</a></li>
+           
+    <li><a href="/Sport.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Sports</a></li>
+           
+    <li><a href="/News.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">News</a></li>
+           
+    <li><a href="/Olympic Channel.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Channel</a></li>
+  </ul>
+</div>
+
+
+      <!-- Section 2 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Resources</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/uppernav/Museum.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Museum</a></li>
+          <li><a href="/uppernav/Shop.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Shop</a></li>
+          <li><a href="/uppernav/Airbnb.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Airbnb</a></li>
+          <li><a href="/uppernav/Olympic Refuge Foundation.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Olympic Refuge Foundation</a></li>
+          
+        </ul>
+      </div>
+
+      <!-- Section 3 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Connect</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/Footer/Connect/Contact.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Contact</a></li>
+        
+          <li><a href="/Footer/Connect/Privacy Policy.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Privacy Policy</a></li>
+          <li><a href="/Footer/Connect/Terms of Use.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Terms of Use</a></li>
+          <li><a href="/Footer/Connect/Help.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Help</a></li>
+        </ul>
+      </div>
+
+
+    </div>
+    <hr style=" border-top: 1px solid #ccc;">
+    <div style="margin-left: 250px; margin-top: 25px;">
+    <a href="/uppernav/IOC.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">International Olympic Committee</a>
+   
+    
+    <a href="/Footer/About Us.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">About Us</a>
+    <a href="/Footer/Contact Centre.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Contact Centre</a>
+    <a href="/Footer/Sitemap.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Sitemap</a>
+    <a href="/Footer/Careers.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Careers</a><br><br>
+   <button
+  style="
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #000000;
+    background-color: #bbb;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-left: 100px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+  "
+  onmouseover="
+    this.style.boxShadow='0 0 12px #4285F4';
+    this.style.transform='scale(1.08)';
+  "
+  onmouseout="
+    this.style.boxShadow='none';
+    this.style.transform='scale(1)';
+  "
+>
+  <i class="fa-brands fa-google" style="color: #4285F4; font-size: 18px;"></i>
+  Sign in with Google
+</button>
+
+
+    </div>
+    <button
+  style="
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid #ffffff;
+    background-color: #000000;
+    color: #ffffff;
+    margin-left: 560px;
+    margin-top: -44px;
+    transition: all 0.3s ease;
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+  "
+  onmouseover="
+    this.style.boxShadow='0 0 12px #ffffff';
+    this.style.transform='scale(1.08)';
+  "
+  onmouseout="
+    this.style.boxShadow='none';
+    this.style.transform='scale(1)';
+  "
+>
+  <i class="fa-brands fa-apple" style="color: #ffffff; font-size: 18px;"></i>
+  Sign in with Apple
+</button>
+
+
+  </div>
+</footer>
+
+
+<style>
+/* Footer link hover effect */
+.footer-link {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Small adjustment for responsive spacing */
+@media (max-width: 768px) {
+  .footer-link {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+}
+</style>
+
+
+</body>
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    
+</head>
+
+<style>
+
+.uppernav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgb(234, 234, 234);
+    transition: transform 0.3s ease;
+    padding: 0.35rem 0;
+}
+
+.uppernav.hide {
+    transform: translateY(-100%);
+}
+
+.nav-link {
+    margin-right: 1rem;
+}
+
+/* ================= MAIN NAV ================= */
+.mainnav {
+    position: sticky;
+    top: 42px;
+    z-index: 999;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ================= GLOBAL ================= */
+body{
+  padding-top: 90px;
+}
+
+img{
+  max-width: 100%;
+  height: auto;
+}
+
+/* ================= UPPER NAV ================= */
+.uppernav{
+  display: flex;
+  align-items: center;
+}
+
+.uppernav .nav{
+  flex-wrap: wrap;
+}
+
+.uppernav .nav-link{
+  font-size: 13px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+/* ================= MAIN NAV ================= */
+.mainnav .container{
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.mainnav ul{
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mainnav .nav-link{
+  padding: 6px 10px;
+}
+
+.mainnav .btn{
+  margin-left: 8px !important;
+  margin-right: 0 !important;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 767px){
+  body{
+    padding-top: 120px;
+  }
+
+  .uppernav{
+    padding: 6px 0;
+  }
+
+  .uppernav .nav{
+    justify-content: center;
+  }
+
+  .mainnav{
+    top: 60px;
+  }
+
+  .mainnav img{
+    height: 50px;
+  }
+
+  .mainnav ul{
+    margin-top: 10px;
+  }
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) and (max-width: 991px){
+  body{
+    padding-top: 100px;
+  }
+
+  .mainnav img{
+    height: 60px;
+  }
+}
+
+/* ================= DESKTOP ================= */
+@media (min-width: 992px){
+  body{
+    padding-top: 90px;
+  }
+
+  .mainnav ul{
+    justify-content: center;
+  }
+}
+
+
+</style>
+
+<body>
+
+
+<nav class="uppernav" >
+  <div class="container d-flex align-items-center justify-content-between">
+
+    <!-- Left links -->
+    <ul class="nav">
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/IOC.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">IOC</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Milano Cortina 2026.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Milano Cortina 2026</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/LA 2028.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">LA 2028</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Brisbane 2032.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Brisbane 2032</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Museum.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Museum</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Shop.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Shop</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Airbnb.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Airbnb</a></li>
+      <li class="nav-item"><a class="nav-link text-dark" href="/uppernav/Olympic Refuge Foundation.html" style="margin: -12px; margin-top: 2px; margin-right: 10px;">Olympic Refuge Foundation</a></li>
+    </ul>
+
+    <!-- Right Sign In button -->
+    <a class="btn text-dark" href="Sign in.html" style="font-weight: 600;">
+     <i class="fa-regular fa-user"></i>Sign In
+    </a>
+
+  </div>
+</nav>
+
+
+
+
+<nav class="navbar mainnav">
+    <div class="container d-flex align-items-center">
+        <a href="/Olympic Games.html"><img src="/download.png" alt="" style="height: 65px; width: 120px; margin-left: -120px;"></a>
+
+        <ul class="nav mx-auto">
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Olympic Games.html">Olympic Games</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Athletes.html">Athletes</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Sport.html">Sport</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="News.html">News</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Olympic Channel.html">Olympic Channel</a></li>
+            <li class="nav-item"><a class="nav-link text-dark fw-semibold fs-5" href="Lets move.html">Lets move</a></li>
+        </ul>
+
+        <a class="btn btn-black" style="margin-left: 100px; margin-right: -70px;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+
+        <a class="btn btn-primary" style="margin-left: 100px; margin-right: -110px;">
+            <i class="fa-solid fa-list"></i>
+        </a>
+    </div>
+</nav>
+
+
+<div style="height:2000px; background:#f8f9fa;">
+      
+
+    <style>
+     body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #222;
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER */
+        .olympic-header {
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0085C7 0%, #F4C300 25%, #009F3D 50%, #DF0024 75%, #000000 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .olympic-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=20') center/cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        .olympic-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            text-align: left;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .olympic-header p {
+            font-size: 18px;
+            margin-top: 10px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+        .header-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* TV SECTION */
+        .tv-section {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 40px;
+            gap: 30px;
+            align-items: flex-start;
+            background: white;
+            margin: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .tv-left {
+            flex: 1 1 300px;
+        }
+        .tv-left h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #0085C7;
+            position: relative;
+            display: inline-block;
+        }
+        .tv-left h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #F4C300;
+            border-radius: 2px;
+        }
+        .tv-left p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .watch-btn, .scroll-to-cards-btn {
+            background: #DF0024;
+            color: #fff;
+            padding: 12px 28px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(223, 0, 36, 0.2);
+        }
+        .scroll-to-cards-btn {
+            background: #0085C7;
+        }
+        .watch-btn:hover, .scroll-to-cards-btn:hover {
+            background: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(223, 0, 36, 0.3);
+        }
+        .tv-right {
+            flex: 2 1 500px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .tv-right img {
+            width: 100%;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 6px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .tv-right img:hover {
+            transform: scale(1.08);
+            border-color: #F4C300;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .live-bar {
+            grid-column: span 4;
+            background: linear-gradient(to right, #DF0024, #0085C7);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            color: white;
+            border-radius: 6px;
+            align-items: center;
+        }
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* FEATURED SECTION */
+        .featured {
+            padding: 40px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .section-header h2 {
+            font-size: 32px;
+            color: #0085C7;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #F4C300;
+            border-radius: 2px;
+        }
+        .view-all-btn {
+            background: transparent;
+            color: #DF0024;
+            padding: 10px 20px;
+            border: 2px solid #DF0024;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        .view-all-btn:hover {
+            background: #DF0024;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(223, 0, 36, 0.2);
+        }
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .featured-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        .featured-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .featured-card:hover .card-image {
+            transform: scale(1.1);
+        }
+        .card-content {
+            padding: 20px;
+            background: #fff;
+        }
+        .card-content h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #222;
+            line-height: 1.3;
+        }
+        .card-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .card-tag {
+            display: inline-block;
+            background: #0085C7;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .olympic-rings {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            z-index: 2;
+        }
+        .ring {
+            width: 18px;
+            height: 18px;
+            border: 2px solid;
+            border-radius: 50%;
+            margin: 1px;
+        }
+        .ring.blue { border-color: #0085C7; }
+        .ring.yellow { border-color: #F4C300; }
+        .ring.black { border-color: #000000; }
+        .ring.green { border-color: #009F3D; }
+        .ring.red { border-color: #DF0024; }
+
+        /* MODAL FOR CARD DETAILS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #DF0024;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-header {
+            padding: 30px 30px 20px;
+            background: linear-gradient(135deg, #0085C7 0%, #009F3D 100%);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+        .modal-header h3 {
+            font-size: 28px;
+            margin: 0;
+        }
+        .modal-body {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .modal-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .modal-info div {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .modal-info h4 {
+            color: #0085C7;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .modal-watch-btn {
+            background: #DF0024;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .modal-watch-btn:hover {
+            background: #000;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px){
+            .featured-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 991px){
+            .tv-section {
+                flex-direction: column;
+            }
+            .tv-right {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .featured-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 767px){
+            .tv-right {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .olympic-header h1 {
+                font-size: 36px;
+            }
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-info {
+                grid-template-columns: 1fr;
+            }
+            .header-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="olympic-header">
+    <h1>OLYMPIC CHANNEL</h1>
+    <p>Experience the thrill of the Olympic Games, past and present. Dive into exclusive documentaries, interviews, and highlights from the world of sports.</p>
+    <div class="header-actions">
+        <button class="scroll-to-cards-btn" id="scrollToCardsBtn">Explore Featured Content</button>
+    </div>
+</div>
+
+<!-- TV SECTION -->
+<div class="tv-section">
+    <div class="tv-left">
+        <h2>TV</h2>
+        <p>Unlock the past and present of Olympic Games and dive into captivating originals. Experience non-stop Olympic Channel TV with 24/7 live streaming, exclusive interviews, and behind-the-scenes access to your favorite athletes.</p>
+        <button class="watch-btn">HIGHLIGHTES</button>
+    </div>
+    <div class="tv-right">
+        <div class="live-bar">
+            <div class="live-indicator">
+                <div class="live-dot"></div>
+                <span>LIVE 24/7</span>
+            </div>
+            <span>HIGHLIGHTES</span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Olympic Stadium">
+        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Swimming">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Athletics">
+        <img src="https://images.unsplash.com/photo-1519861531473-920034658307?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Basketball">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gymnastics">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Weightlifting">
+        <img src="https://images.unsplash.com/photo-1577223625818-75bc1f2ac0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tennis">
+        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cycling">
+    </div>
+</div>
+
+<!-- FEATURED SECTION -->
+<div class="featured" id="featuredContent">
+    <div class="section-header">
+        <h2>Featured Content</h2>
+        <button class="view-all-btn" id="viewAllBtn">View All Content</button>
+    </div>
+    <div class="featured-grid" id="featuredGrid">
+        <!-- Cards will be generated by JavaScript -->
+    </div>
+</div>
+
+<!-- MODAL FOR CARD DETAILS -->
+<div class="modal" id="cardModal">
+    <div class="modal-content">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <div class="modal-header">
+            <h3 id="modalTitle">Card Title</h3>
+        </div>
+        <div class="modal-body">
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <p id="modalDescription">Description will appear here.</p>
+            <div class="modal-info">
+                <div>
+                    <h4>Duration</h4>
+                    <p id="modalDuration">45 minutes</p>
+                </div>
+                <div>
+                    <h4>Category</h4>
+                    <p id="modalCategory">Documentary</p>
+                </div>
+                <div>
+                    <h4>Release Date</h4>
+                    <p id="modalDate">March 15, 2024</p>
+                </div>
+                <div>
+                    <h4>Athletes Featured</h4>
+                    <p id="modalAthletes">5 athletes</p>
+                </div>
+            </div>
+            <button class="modal-watch-btn">BACK</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Featured content data with accurate images
+    const featuredContent = [
+        {
+            id: 1,
+            title: "Champions of Golden Valley",
+            description: "An exclusive documentary following Olympic athletes as they train in the picturesque Golden Valley, preparing for the upcoming games. This film takes you behind the scenes of elite training facilities and showcases the dedication required to compete at the highest level.",
+            image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Exclusive Documentary",
+            duration: "58 min",
+            category: "Documentary",
+            date: "Feb 10, 2024",
+            athletes: "Simone Biles, Usain Bolt, Michael Phelps"
+        },
+        {
+            id: 2,
+            title: "How athletes from tropical countries compete?",
+            description: "Discover how athletes from tropical nations adapt their training and compete in winter sports against all odds. This inspiring documentary follows athletes from Jamaica, Nigeria, and Kenya as they defy expectations in snow and ice sports.",
+            image: "https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Exclusive",
+            duration: "42 min",
+            category: "Analysis",
+            date: "Jan 28, 2024",
+            athletes: "Jamaican Bobsled Team, Nigerian Skiers"
+        },
+        {
+            id: 3,
+            title: "Drop-In with Chef Carlo & Valentina",
+            description: "Olympic athletes visit Chef Carlo's kitchen to learn about nutrition and cooking for peak performance. Watch as world-class athletes trade their sports gear for aprons in this unique culinary adventure.",
+            image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Culinary Series",
+            duration: "35 min",
+            category: "Lifestyle",
+            date: "Mar 5, 2024",
+            athletes: "Valentina Riazanova, Carlo Cracco"
+        },
+        {
+            id: 4,
+            title: "Stefan Kraft: Ski Jumping Legend",
+            description: "The story of Stefan Kraft's journey from a small Austrian town to becoming a ski jumping world champion. Experience the adrenaline of ski jumping through breathtaking footage and personal interviews.",
+            image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Biography",
+            duration: "67 min",
+            category: "Documentary",
+            date: "Dec 15, 2023",
+            athletes: "Stefan Kraft"
+        },
+        {
+            id: 5,
+            title: "Football Trick Shots",
+            description: "Olympic football stars showcase incredible trick shots and skills in this entertaining special. Watch as players attempt impossible shots and showcase their technical mastery.",
+            image: "https://images.unsplash.com/photo-1577223625818-75bc1f2ac0e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Skills Challenge",
+            duration: "28 min",
+            category: "Entertainment",
+            date: "Feb 22, 2024",
+            athletes: "Megan Rapinoe, Neymar Jr."
+        },
+        {
+            id: 6,
+            title: "Winter Sports Highlights",
+            description: "Relive the most breathtaking moments from the past Winter Olympic Games. From record-breaking performances to emotional victories, this compilation captures the spirit of winter sports.",
+            image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Highlights",
+            duration: "49 min",
+            category: "Compilation",
+            date: "Jan 12, 2024",
+            athletes: "Various Winter Athletes"
+        },
+        {
+            id: 7,
+            title: "The Mental Game",
+            description: "Exploring the psychological strategies Olympic athletes use to perform under extreme pressure. Learn about visualization, focus techniques, and mental resilience from sports psychologists and athletes.",
+            image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Psychology",
+            duration: "52 min",
+            category: "Documentary",
+            date: "Mar 18, 2024",
+            athletes: "Mental Coaches & Athletes"
+        },
+        {
+            id: 8,
+            title: "Road to Paris 2024",
+            description: "Follow athletes from around the world as they prepare for the upcoming Summer Olympics in Paris. Get exclusive access to training camps, qualification events, and personal stories of dedication.",
+            image: "https://images.unsplash.com/photo-1519861531473-920034658307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Preview",
+            duration: "61 min",
+            category: "Documentary",
+            date: "Apr 2, 2024",
+            athletes: "Paris 2024 Hopefuls"
+        },
+        {
+            id: 9,
+            title: "Olympic Legends: The First Champions",
+            description: "A historical look at the first Olympic champions and how the games have evolved over a century. Featuring rare archival footage and interviews with historians.",
+            image: "https://images.unsplash.com/photo-1547347298-4074fc3086f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Historical",
+            duration: "72 min",
+            category: "Documentary",
+            date: "Nov 30, 2023",
+            athletes: "Historical Figures"
+        },
+        {
+            id: 10,
+            title: "Training Diaries: Gymnastics",
+            description: "An inside look at the intense daily training routines of Olympic gymnasts. Witness the strength, flexibility, and dedication required to perform at the Olympic level.",
+            image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Training",
+            duration: "44 min",
+            category: "Behind the Scenes",
+            date: "Feb 5, 2024",
+            athletes: "Simone Biles, Kohei Uchimura"
+        },
+        {
+            id: 11,
+            title: "Extreme Sports at the Olympics",
+            description: "How extreme sports like skateboarding, surfing and sport climbing made their Olympic debut. Explore the culture clash and integration of these sports into the traditional Olympic program.",
+            image: "https://images.unsplash.com/photo-1547447136-ef6bcaaec5c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Extreme Sports",
+            duration: "55 min",
+            category: "Documentary",
+            date: "Mar 22, 2024",
+            athletes: "Skateboarders, Surfers, Climbers"
+        },
+        {
+            id: 12,
+            title: "Olympic Kit Design Secrets",
+            description: "The technology and design process behind creating Olympic uniforms for different sports and nations. Learn about aerodynamics, moisture-wicking fabrics, and national identity in sportswear design.",
+            image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+            tag: "Design",
+            duration: "38 min",
+            category: "Technology",
+            date: "Jan 18, 2024",
+            athletes: "Designers & Athletes"
+        }
+    ];
+
+    // DOM elements
+    const featuredGrid = document.getElementById('featuredGrid');
+    const cardModal = document.getElementById('cardModal');
+    const modalClose = document.getElementById('modalClose');
+    const viewAllBtn = document.getElementById('viewAllBtn');
+    const scrollToCardsBtn = document.getElementById('scrollToCardsBtn');
+    const featuredContentSection = document.getElementById('featuredContent');
+    
+    // Generate featured cards (4 cards per row, 3 rows = 12 cards)
+    function generateFeaturedCards() {
+        featuredGrid.innerHTML = '';
+        
+        // Show first 12 cards (4x3 grid)
+        const cardsToShow = featuredContent.slice(0, 12);
+        
+        cardsToShow.forEach(content => {
+            const card = document.createElement('div');
+            card.className = 'featured-card';
+            card.setAttribute('data-id', content.id);
+            
+            card.innerHTML = `
+                <div class="olympic-rings">
+                    <div class="ring blue"></div>
+                    <div class="ring yellow"></div>
+                    <div class="ring black"></div>
+                    <div class="ring green"></div>
+                    <div class="ring red"></div>
+                </div>
+                <img src="${content.image}" alt="${content.title}" class="card-image">
+                <div class="card-content">
+                    <h4>${content.title}</h4>
+                    <p>${content.description.substring(0, 80)}...</p>
+                    <span class="card-tag">${content.tag}</span>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => openCardModal(content.id));
+            featuredGrid.appendChild(card);
+        });
+    }
+    
+    // Open card modal with details
+    function openCardModal(id) {
+        const content = featuredContent.find(item => item.id === id);
+        if (!content) return;
+        
+        // Update modal content
+        document.getElementById('modalTitle').textContent = content.title;
+        document.getElementById('modalImg').src = content.image;
+        document.getElementById('modalImg').alt = content.title;
+        document.getElementById('modalDescription').textContent = content.description;
+        document.getElementById('modalDuration').textContent = content.duration;
+        document.getElementById('modalCategory').textContent = content.category;
+        document.getElementById('modalDate').textContent = content.date;
+        document.getElementById('modalAthletes').textContent = content.athletes;
+        
+        // Show modal
+        cardModal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+    
+    // Close modal
+    function closeModal() {
+        cardModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Scroll to featured content section
+    function scrollToCards() {
+        featuredContentSection.scrollIntoView({ 
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+    
+    // View all button functionality
+    function showAllContent() {
+        // In a real application, this would navigate to a page with all content
+        // For this demo, we'll show an alert
+        alert('Viewing all Olympic Channel content. In a real application, this would navigate to a full content library page.');
+        
+        // Optionally, we could show all 12 cards with more information
+        // For now, just scroll to the section
+        scrollToCards();
+    }
+    
+    // Event listeners
+    modalClose.addEventListener('click', closeModal);
+    viewAllBtn.addEventListener('click', showAllContent);
+    scrollToCardsBtn.addEventListener('click', scrollToCards);
+    
+    // Close modal when clicking outside of it
+    cardModal.addEventListener('click', (e) => {
+        if (e.target === cardModal) {
+            closeModal();
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+    
+    // Add click event to modal watch button
+    document.querySelector('.modal-watch-btn').addEventListener('click', function() {
+        alert('Starting playback... This would play the selected content in a real application.');
+        closeModal();
+    });
+    
+    // Add click events to watch buttons
+    document.querySelectorAll('.watch-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            alert('Opening Olympic Channel TV... This would start live streaming in a real application.');
+        });
+    });
+    
+    // Initialize the page
+    generateFeaturedCards();
+    
+    // Add some interactive effects to TV section images
+    const tvImages = document.querySelectorAll('.tv-right img');
+    tvImages.forEach(img => {
+        img.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.08)';
+            this.style.zIndex = '10';
+        });
+        
+        img.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.zIndex = '1';
+        });
+    });
+</script>
+    
+<footer style="background-color: #212529; color: #f8f9fa; padding-top: 50px; padding-bottom: 30px; margin-top: 50px;">
+
+  <div style="width: 1200px; margin: auto;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+
+      <!-- Logo -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+       <i><a href=""><img src="/images/olympci.svg" alt="Olympic Rings" style="height: 100px; margin-left: 14px; background-color:#212529;"></a></i>
+
+
+        <p style="font-size: 14px; color: #bbb; margin-top: 5px;"></p>
+
+      </div>
+
+      <!-- Section 1 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+  <h5 style="color: #fff; margin-bottom: 15px;">Olympics</h5>
+  <ul style="list-style: none; padding: 0; margin: 0;">
+    <li><a href="/Olympic Games.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Olympic Games</a></li>
+           
+    <li><a href="/Athletes.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Athletes</a></li>
+           
+    <li><a href="/Sport.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Sports</a></li>
+           
+    <li><a href="/News.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">News</a></li>
+           
+    <li><a href="/Olympic Channel.html" 
+           style="color: #bbb; text-decoration: none; transition: color 0.3s;" 
+           onmouseover="this.style.color='white';" 
+           onmouseout="this.style.color='#bbb';">Channel</a></li>
+  </ul>
+</div>
+
+
+      <!-- Section 2 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Resources</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/uppernav/Museum.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Museum</a></li>
+          <li><a href="/uppernav/Shop.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Shop</a></li>
+          <li><a href="/uppernav/Airbnb.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Airbnb</a></li>
+          <li><a href="/uppernav/Olympic Refuge Foundation.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Olympic Refuge Foundation</a></li>
+          
+        </ul>
+      </div>
+
+      <!-- Section 3 -->
+      <div style="width: 250px; margin-bottom: 30px; text-align: left;">
+        <h5 style="color: #fff; margin-bottom: 15px;">Connect</h5>
+        <ul style="list-style: none; padding: 0; margin: 0;">
+          <li><a href="/Footer/Connect/Contact.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Contact</a></li>
+        
+          <li><a href="/Footer/Connect/Privacy Policy.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Privacy Policy</a></li>
+          <li><a href="/Footer/Connect/Terms of Use.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Terms of Use</a></li>
+          <li><a href="/Footer/Connect/Help.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Help</a></li>
+        </ul>
+      </div>
+
+
+    </div>
+    <hr style=" border-top: 1px solid #ccc;">
+    <div style="margin-left: 250px; margin-top: 25px;">
+    <a href="/uppernav/IOC.html" style="color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">International Olympic Committee</a>
+   
+    
+    <a href="/Footer/About Us.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">About Us</a>
+    <a href="/Footer/Contact Centre.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Contact Centre</a>
+    <a href="/Footer/Sitemap.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';" >Sitemap</a>
+    <a href="/Footer/Careers.html" style=" margin: 20px; color: #bbb; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='white';"onmouseout="this.style.color='#bbb';">Careers</a><br><br>
+
+    
+  <!-- Footer Buttons Section -->
+<div class="footer-login-buttons">
+  <button class="btn-google">
+    <i class="fa-brands fa-google"></i>
+    Sign in with Google
+  </button>
+
+  <button class="btn-apple">
+    <i class="fa-brands fa-apple"></i>
+    Sign in with Apple
+  </button>
+</div>
+
+<style>
+
+/* Footer Buttons Container */
+.footer-login-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center; /* Center on mobile */
+  margin-top: 20px;
+}
+
+/* Google Button */
+.btn-google {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid #2c2a2a;
+  background-color: #bbb;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.btn-google i {
+  color: #4285F4;
+  font-size: 18px;
+}
+
+.btn-google:hover {
+  box-shadow: 0 0 12px #4285F4;
+  transform: scale(1.08);
+}
+
+/* Apple Button */
+.btn-apple {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid #ffffff;
+  background-color: #232222;
+  color: #ffffff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  transition: all 0.3s ease;
+}
+
+.btn-apple i {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.btn-apple:hover {
+  box-shadow: 0 0 12px #ffffff;
+  transform: scale(1.08);
+}
+
+/* ================= RESPONSIVE ================= */
+
+
+@media (min-width: 768px) and (max-width: 991px){
+  .footer-login-buttons {
+    justify-content: center; /* Center on tablet */
+  }
+}
+
+/* Desktop */
+@media (min-width: 992px){
+  .footer-login-buttons {
+    justify-content: center; /* Center on desktop */
+  }
+}
+
+
+ </style>
+</footer>
+
+</body>
+</html>

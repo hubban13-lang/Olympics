@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olympics Page</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+<link rel="stylesheet" href="/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+<script src="/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+/* ===============================
+   NAVBAR POLISH (MOBILE)
+================================ */
+@media (max-width: 991px) {
+
+  /* Upper nav dropdown */
+  .uppernav .navbar-collapse {
+    background: #000;
+    padding: 12px 16px;
+    border-radius: 0 0 12px 12px;
+    animation: slideDown 0.35s ease;
+  }
+
+  /* Main nav dropdown */
+  .mainnav .navbar-collapse {
+    background: #fff;
+    padding: 16px;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    animation: slideDown 0.35s ease;
+  }
+
+  /* Better spacing */
+  .navbar-nav .nav-link {
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+
+  /* Hover effect */
+  .navbar-nav .nav-link:hover {
+    background: rgba(0,0,0,0.05);
+    border-radius: 8px;
+  }
+}
+
+/* Slide animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.navbar-toggler {
+  border: none;
+  outline: none;
+  transition: transform 0.25s ease;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 1200px) {
+    /* Adjust hero text */
+    .hero-text h1 { font-size: 2.5rem; }
+    .hero-text p { font-size: 1rem; }
+
+    /* Cards section */
+    div[style*="width:18rem"] {
+        width: 16rem !important;
+        margin: 10px auto !important;
+    }
+
+    /* Upcoming Games section */
+    div[style*="display:flex; width:100%; height:500px;"] {
+        flex-direction: column !important;
+        height: auto !important;
+        margin-top: 50px !important;
+    }
+    div[style*="flex:1; position:relative;"] video,
+    div[style*="flex:1; position:relative;"] img {
+        width: 100% !important;
+        height: auto !important;
+        margin: 20px 0 !important;
+        border-radius: 20px !important;
+    }
+    div[style*="flex:1; padding:20px; display:flex; flex-direction:column; justify-content:center;"] {
+        padding: 15px !important;
+    }
+    div[style*="width:2px; background-color:#007bff;"] {
+        display: none !important; /* Hide divider on small screens */
+    }
+
+    /* Logos section */
+    div[style*="flex:1 1 400px; display:flex; flex-wrap:wrap; align-content:flex-start;"] {
+        justify-content: center !important;
+    }
+    div[style*="flex:1 1 400px; display:flex; flex-direction:column; justify-content:center; padding-left:50px;"] {
+        padding-left: 0 !important;
+        margin-top: 30px !important;
+        text-align: center;
+    }
+    div[style*="display:flex; flex-wrap:wrap; width:100%; min-height:500px;"] {
+        flex-direction: column !important;
+        height: auto !important;
+    }
+
+    /* Footer */
+    footer div[style*="display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;"] {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+    footer div[style*="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;"] {
+        flex-direction: column !important;
+        text-align: center;
+    }
+}
+
+/* Small screens (mobile) */
+@media (max-width: 768px) {
+    .hero-text h1 { font-size: 1.8rem !important; }
+    .hero-text p { font-size: 0.95rem !important; }
+
+    .mainnav, .uppernav {
+        padding: 0 10px !important;
+    }
+    .mainnav .nav-link, .uppernav .nav-link {
+        font-size: 12px !important;
+        margin: 0 5px !important;
+    }
+    .logo { height: 50px !important; }
+    
+    /* Cards stacking */
+    div[style*="width:18rem"] {
+        width: 100% !important;
+        margin: 10px auto !important;
+    }
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ===== Upper Navbar ===== */
+.uppernav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #000;
+    height: 50px;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+.uppernav.hide {
+    transform: translateY(-100%);
+}
+.uppernav .nav-link {
+    color: #fff;
+    font-size: 14px;
+    margin-right: 15px;
+}
+
+/* ===== Main Navbar ===== */
+.mainnav {
+    position: fixed;
+    top: 50px;
+    width: 100%;
+    height: 70px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    transition: transform 0.3s ease;
+}
+.mainnav.hide {
+    transform: translateY(-120px);
+}
+.mainnav .nav-link {
+    color: #000;
+    font-weight: 500;
+    margin-left: 20px;
+}
+.logo {
+    height: 60px;
+}
+
+/* Body offset for navbars */
+body {
+    padding-top: 120px;
+}
+
+/* CONTENT */
+.content {
+    padding: 0; /* 🔥 important fix */
+    background: #f8f9fa;
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-image: url('/images/ioc\ page.avif');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    color: white;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+.hero-text {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+    max-width: 600px;
+}
+.hero-text h1 {
+    font-size: 3rem;
+}
+.hero-text p {
+    font-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-text h1 { font-size: 2rem; }
+    .hero-text { padding: 20px; }
+}
+/* ===============================
+   FOOTER POLISH (NO LAYOUT CHANGE)
+================================ */
+
+/* Footer links */
+footer a {
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+footer a:hover {
+  color: #ffffff !important;
+  transform: translateX(4px);
+  text-decoration: none;
+}
+
+/* Footer section headings */
+footer h5 {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+footer h5::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35px;
+  height: 2px;
+  background: #ffffff;
+  opacity: 0.6;
+}
+
+/* Footer buttons */
+footer button {
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Google button hover */
+footer button:first-child:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(255,255,255,0.25);
+  background: #fff;
+}
+
+/* Apple button hover */
+footer button:last-child:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+  background: #111;
+}
+
+/* Footer logo hover */
+footer img {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+footer img:hover {
+  transform: scale(1.05);
+  opacity: 0.95;
+}
+
+/* Divider softening */
+footer hr {
+  opacity: 0.25;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Upper Nav -->
+<nav class="uppernav navbar navbar-expand-lg navbar-dark bg-black fixed-top" style="height:50px;">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      <img src="/images/IOC.png" alt="" style="height:40px;">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#upperNavMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="upperNavMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item"><a class="nav-link" href="IOC.html">IOC</a></li>
+        <li class="nav-item"><a class="nav-link" href="Milano Cortina 2026.html">Milano Cortina 2026</a></li>
+        <li class="nav-item"><a class="nav-link" href="LA 2028.html">LA 2028</a></li>
+        <li class="nav-item"><a class="nav-link" href="Brisbane 2032.html">Brisbane 2032</a></li>
+        <li class="nav-item"><a class="nav-link" href="Museum.html">Museum</a></li>
+        <li class="nav-item"><a class="nav-link" href="Shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="Airbnb.html">Airbnb</a></li>
+        <li class="nav-item"><a class="nav-link" href="Olympic Refuge Foundation.html">Olympic Refuge Foundation</a></li>
+
+      </ul>
+
+      <a href="/Sign in.html" class="btn btn-outline-light btn-sm">
+        <i class="fa-regular fa-user"></i> Sign In
+      </a>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- Main Nav -->
+<nav class="mainnav navbar navbar-expand-lg navbar-light bg-white fixed-top" style="top:50px;">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      <img src="/download.png" class="logo" alt="Olympics">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item"><a class="nav-link" href="/Olympic Games.html">Olympic Games</a></li>
+        <li class="nav-item"><a class="nav-link" href="/Athletes.html">Athletes</a></li>
+        <li class="nav-item"><a class="nav-link" href="/Sport.html">Sport</a></li>
+        <li class="nav-item"><a class="nav-link" href="/News.html">News</a></li>
+        <li class="nav-item"><a class="nav-link" href="/Olympic Channel.html">Olympic Channel</a></li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- CONTENT -->
+<div class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+            <h1>International Olympic Community</h1>
+            <p>
+The International Olympic Committee (IOC) is the global authority responsible for promoting Olympism and leading the Olympic Movement worldwide.
+</p>
+            
+        </div>
+    </div>
+<div style="
+  width: 100%;
+  height: 700px;
+  display: flex;
+  margin-top: 200px;
+">
+  
+  <div style="flex: 1; ">
+    <h1 style="margin: 50PX; font-family:Arial, Helvetica, sans-serif; font-weight: 700; margin-top: -20px;">LATEST <br>NEWS→</h1>
+    
+  </div>
+  <div style="flex: 1; margin-right: -130px;">
+  <div class="card"
+       style="
+         width: 18rem;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+         transition: transform 0.3s ease, box-shadow 0.3s ease;
+       "
+       onmouseover="
+         this.style.transform='scale(1.07)';
+         this.style.boxShadow='0 8px 22px rgba(0,0,0,0.25)';
+       "
+       onmouseout="
+         this.style.transform='scale(1)';
+         this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';
+       "
+  >
+    <img src="/images/Oic1.avif" class="card-img-top" alt="">
+    <div class="card-body" style="height: 230px;">
+      <p class="card-text">
+        Milano Cortina 2026 brings an Italian vibe to the Olympic Review
+      </p>
+      <br><br><br><br>
+      <p style="float: left; color: gray;">19 Dec 2025</p>
+    </div>
+  </div>
+</div>
+
+ <div style="flex: 1; margin-right: -30px;">
+  <div class="card"
+       style="
+         width: 18rem;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+         transition: transform 0.3s ease, box-shadow 0.3s ease;
+       "
+       onmouseover="
+         this.style.transform='scale(1.07)';
+         this.style.boxShadow='0 8px 22px rgba(0,0,0,0.25)';
+       "
+       onmouseout="
+         this.style.transform='scale(1)';
+         this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';
+       "
+  >
+    <img src="/images/oic2.avif" class="card-img-top" alt="">
+    <div class="card-body" style="height: 230px;">
+      <p class="card-text">
+        IOC Honorary President and ORF Chair Bach: We will strengthen our support for refugees around the world
+      </p>
+      <br><br><br>
+      <p style="float: left; color: gray;">19 Dec 2025</p>
+    </div>
+  </div>
+</div>
+
+ <div style="flex: 1; margin-left: -100px;">
+  <div class="card"
+       style="
+         width: 18rem;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+         transition: transform 0.3s ease, box-shadow 0.3s ease;
+       "
+       onmouseover="
+         this.style.transform='scale(1.07)';
+         this.style.boxShadow='0 8px 22px rgba(0,0,0,0.25)';
+       "
+       onmouseout="
+         this.style.transform='scale(1)';
+         this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';
+       "
+  >
+    <img src="/images/oic3.avif" class="card-img-top" alt="">
+    <div class="card-body" style="height: 230px;">
+      <p class="card-text">
+        Milano Cortina 2026 placing a healthy society at the heart of its legacy
+      </p>
+      <br><br><br>
+      <p style="float: left; color: gray;">19 Dec 2025</p>
+    </div>
+  </div>
+</div>
+
+
+</div>
+<h1 style="margin-left: 50px; font-family:Arial, Helvetica, sans-serif; font-weight: 700; margin-top: -20px;">UPCOMING GAMES</h1>
+<div style="display:flex; width:100%; height:500px;">
+
+  <!-- Left Half -->
+  <div style="flex:1; position:relative; ">
+    <img src="/images/milanosa.avif" alt="Image" style="width:100%; height:100%; object-fit:cover; display:block; border-radius: 110px;  width: 800px; padding: 100px; height: 500px;">
+  </div>
+
+  <!-- Divider -->
+  <div style="width:2px; background-color:#007bff; height: 400px; margin-top: 50px;"></div>
+
+  <!-- Right Half -->
+  <div style="flex:1; padding:20px; display:flex; flex-direction:column; justify-content:center;">
+   <h2 style="font-size:2rem; margin-bottom:15px; font-size: 50px;">
+  <a href="/uppernav/Milano Cortina 2026.html" style="text-decoration: none; color: black;">Milano Cortina 2026</a>
+</h2>
+
+    <p style="font-size:1.1rem; line-height:1.6; color:#555;">
+     The Olympic Winter Games return to Europe, the birthplace of Alpine skiing, encompassing a large portion of Italy’s breathtaking mountains and covering an area of 22,000 square kilometres. From 6 to 22 February 2026, around 2,900 athletes from over 90 National Olympic Committees will compete in 116 events on ice and snow, in eight sports and 16 disciplines.
+    </p>
+  </div>
+  
+
+</div>
+
+<div style="display:flex; flex-wrap:wrap; width:100%; min-height:500px; background:url('/images/olympic partner.jpg') no-repeat center center / cover; color:#fff; padding:50px; box-sizing:border-box;">
+
+  <!-- Left Side: Logos Grid -->
+  <div style="flex:1 1 400px; display:flex; flex-wrap:wrap; align-content:flex-start; gap:20px; justify-content:flex-start;">
+    <!-- Top row: 3 logos -->
+    <img src="/images/AB InBev_idJqVVc3Ij_1.svg" alt="ABInBev" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 30px;">
+    <img src="/images/airbnb.svg" alt="Airbnb" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 30px;">
+    <img src="/images/alibaba.svg" alt="Alibaba" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 30px;">
+
+    <!-- Middle row: 3 logos -->
+    <img src="/images/allianz.svg" alt="Allianz" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 60px;">
+    <img src="/images/cocacola.svg" alt="CocaCola" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 60px;">
+    <img src="/images/Deloitte.svg" alt="Deloitte" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 60px;">
+
+    <!-- Bottom row: 4 logos -->
+    <img src="/images/Omega.svg" alt="Omega" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 60px;">
+    <img src="/images/samsung.svg" alt="Samsung" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 60px;">
+    <img src="/images/TCL.svg" alt="TCL" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 60px;">
+    <img src="/images/VISA.svg" alt="VISA" style="height:35px; object-fit:contain; flex:0 0 auto; margin-top: 60px;">
+  </div>
+
+  <!-- Right Side: Heading + Text + Button -->
+  <div style="flex:1 1 400px; display:flex; flex-direction:column; justify-content:center; padding-left:50px;">
+    <h2 style="font-size:2.5rem; margin-bottom:20px;">THE OLYMPIC PARTNER PROGRAMME</h2>
+    <p style="font-size:1.1rem; line-height:1.6; max-width:450px;">
+      The Olympic Partners (TOP) programme is the highest level of Olympic sponsorship, granting category-exclusive marketing rights to the Summer, Winter and Youth Olympic Games to a select group of global partners.
+    </p>
+   <a href="/Sign in.html" 
+   style="display:inline-block; 
+          margin-top:20px; 
+          padding:12px 25px; 
+          background:#fff; 
+          color:#000; 
+          font-weight: 700;
+          text-decoration:none; 
+          border-radius:5px;
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+          cursor: pointer;"
+   onmouseover="this.style.background='#000'; this.style.color='#fff'; this.style.transform='scale(1.05)';"
+   onmouseout="this.style.background='#fff'; this.style.color='#000'; this.style.transform='scale(1)';">
+   Learn more
+</a>
+
+  </div>
+
+</div>
+<div style="display:flex; width:100%; height:500px;">
+
+  <!-- Left Half (Video) -->
+  <div style="flex:1; position:relative;">
+    <video autoplay muted loop 
+           style=" margin: 50px; margin-top: 80px; width:600px; height:500; object-fit:cover; border-radius:10px; display:block;">
+      <source src="/videos/olympic oic video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Divider -->
+  <div style="width:2px; background-color:#007bff; height:400px; margin-top:50px;"></div>
+
+  <!-- Right Half -->
+  <div style="flex:1; padding:20px; display:flex; flex-direction:column; justify-content:center;">
+    <h2 style="font-size:50px; margin-bottom:15px;">
+      <a href="/uppernav/Milano Cortina 2026.html" style="text-decoration:none; color:black;">
+        Milano Cortina 2026
+      </a>
+    </h2>
+
+    <p style="font-size:1.1rem; line-height:1.6; color:#555;">
+      The Olympic Winter Games return to Europe, the birthplace of Alpine skiing, encompassing a large portion of Italy’s breathtaking mountains and covering an area of 22,000 square kilometres. From 6 to 22 February 2026, around 2,900 athletes from over 90 National Olympic Committees will compete in 116 events on ice and snow, in eight sports and 16 disciplines.
+    </p>
+  </div>
+
+</div>
+
+  
+
+</div>
+<footer style="background-color:#212529;color:#f8f9fa;padding:50px 0 30px;margin-top:50px;  background: linear-gradient(180deg, #212529, #111);
+  color:#f8f9fa;
+  padding:50px 0 30px;
+  margin-top:000px;">
+
+  <div style="max-width:1200px;margin:auto;padding:0 20px;">
+
+    <!-- TOP -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;">
+
+      <!-- Logo -->
+      <div style="flex:1;min-width:220px;text-align:left;">
+        <a href="">
+          <img src="/images/olympci.svg" alt="Olympic Rings" style="height:100px;">
+        </a>
+      </div>
+
+      <!-- Olympics -->
+      <div style="flex:1;min-width:220px;">
+        <h5 style="color:#fff;margin-bottom:15px;">Olympics</h5>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/Olympic Games.html" style="color:#bbb;text-decoration:none;">Olympic Games</a></li>
+          <li><a href="/Athletes.html" style="color:#bbb;text-decoration:none;">Athletes</a></li>
+          <li><a href="/Sport.html" style="color:#bbb;text-decoration:none;">Sports</a></li>
+          <li><a href="/News.html" style="color:#bbb;text-decoration:none;">News</a></li>
+          <li><a href="/Olympic Channel.html" style="color:#bbb;text-decoration:none;">Channel</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div style="flex:1;min-width:220px;">
+        <h5 style="color:#fff;margin-bottom:15px;">Resources</h5>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li><a href="/uppernav/Museum.html" style="color:#bbb;text-decoration:none;">Museum</a></li>
+          <li><a href="/uppernav/Shop.html" style="color:#bbb;text-decoration:none;">Shop</a></li>
+          <li><a href="/uppernav/Airbnb.html" style="color:#bbb;text-decoration:none;">Airbnb</a></li>
+          <li><a href="/uppernav/Olympic Refuge Foundation.html" style="color:#bbb;text-decoration:none;">Olympic Refuge Foundation</a></li>
+        </ul>
+      </div>
+
+      
+
+    </div>
+
+    <hr style="margin:30px 0;border-top:1px solid #ccc;">
+
+    <!-- BOTTOM -->
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+
+      
+
+      <!-- Buttons -->
+      <div style="display:flex;flex-wrap:wrap;gap:15px;justify-content:center;">
+        <button style="padding:10px 16px;border-radius:10px;background:#bbb;border:none;cursor:pointer;">
+          <i class="fa-brands fa-google"></i> Sign in with Google
+        </button>
+
+        <button style="padding:10px 16px;border-radius:10px;background:#000;color:#fff;border:1px solid #fff;cursor:pointer;">
+          <i class="fa-brands fa-apple"></i> Sign in with Apple
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+<script>
+let lastScroll = 0;
+const upperNav = document.querySelector('.uppernav');
+const mainNav = document.querySelector('.mainnav');
+
+window.addEventListener('scroll', () => {
+    const current = window.pageYOffset;
+    if (current > lastScroll) {
+        upperNav.classList.add('hide');
+        mainNav.classList.add('hide');
+    } else {
+        upperNav.classList.remove('hide');
+        mainNav.classList.remove('hide');
+    }
+    lastScroll = current;
+});
+</script>
+
+</body>
+</html>
